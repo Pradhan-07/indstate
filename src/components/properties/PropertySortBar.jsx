@@ -1,19 +1,19 @@
 import React from 'react';
 import { LayoutGrid, List, Map, ArrowUpDown, X } from 'lucide-react';
 
-export default function PropertySortBar({ 
-  totalCount, 
-  viewMode, 
-  setViewMode, 
-  sortBy, 
+export default function PropertySortBar({
+  totalCount,
+  viewMode,
+  setViewMode,
+  sortBy,
   setSortBy,
   filters,
   clearFilterKey
 }) {
   return (
-    <div 
+    <div
       style={{
-        background: '#FFFFFF',
+        background: 'var(--white)',
         borderRadius: 'var(--radius-md)',
         border: '1px solid var(--border-color)',
         padding: 'clamp(12px, 3vw, 16px) clamp(14px, 3vw, 20px)',
@@ -28,7 +28,7 @@ export default function PropertySortBar({
     >
       {/* Left: Results Count & Active Filter Chips */}
       <div>
-        <div style={{ fontSize: '14.5px', color: 'var(--primary)' }}>
+        <div style={{ fontSize: '14.5px', color: 'var(--navy)' }}>
           Showing <strong>{totalCount}</strong> Verified Properties
           {filters.city && ` in ${filters.city}`}
           {filters.state && !filters.city && ` in ${filters.state}`}
@@ -37,21 +37,21 @@ export default function PropertySortBar({
         {/* Active Filter Chips */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '6px' }}>
           {filters.purpose && (
-            <span style={{ fontSize: '11px', background: 'var(--primary-alpha)', padding: '2px 8px', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '11.5px', background: 'var(--bg-tint)', color: 'var(--navy)', border: '1px solid var(--border-color)', padding: '2px 8px', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', gap: '4px' }}>
               {filters.purpose}
-              <button onClick={() => clearFilterKey('purpose')}><X size={12} /></button>
+              <button onClick={() => clearFilterKey('purpose')}><X size={12} color="var(--navy)" /></button>
             </span>
           )}
           {filters.bhk && (
-            <span style={{ fontSize: '11px', background: 'var(--saffron-light)', color: 'var(--saffron)', padding: '2px 8px', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '11.5px', background: 'var(--bg-tint)', color: 'var(--navy)', border: '1px solid var(--border-brass)', padding: '2px 8px', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', gap: '4px' }}>
               {filters.bhk} BHK
-              <button onClick={() => clearFilterKey('bhk')}><X size={12} /></button>
+              <button onClick={() => clearFilterKey('bhk')}><X size={12} color="var(--navy)" /></button>
             </span>
           )}
           {filters.reraOnly && (
-            <span style={{ fontSize: '11px', background: 'var(--rera-green-light)', color: 'var(--rera-green)', padding: '2px 8px', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '11.5px', background: 'var(--navy)', color: 'var(--white)', padding: '2px 8px', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', gap: '4px' }}>
               RERA Verified
-              <button onClick={() => clearFilterKey('reraOnly')}><X size={12} /></button>
+              <button onClick={() => clearFilterKey('reraOnly')}><X size={12} color="var(--brass)" /></button>
             </span>
           )}
         </div>
@@ -59,20 +59,19 @@ export default function PropertySortBar({
 
       {/* Right: View Toggles & Sort */}
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
-        {/* Sort By */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <ArrowUpDown size={14} color="var(--text-muted)" />
+          <ArrowUpDown size={14} color="var(--navy)" />
           <select
             value={sortBy}
             onChange={e => setSortBy(e.target.value)}
             style={{
               padding: '7px 12px',
-              borderRadius: '6px',
+              borderRadius: 'var(--radius-sm)',
               border: '1px solid var(--border-color)',
               fontSize: '13px',
               outline: 'none',
-              background: '#FFFFFF',
-              color: 'var(--text-main)'
+              background: 'var(--white)',
+              color: 'var(--navy)'
             }}
           >
             <option value="featured">Featured First</option>
@@ -84,12 +83,12 @@ export default function PropertySortBar({
         </div>
 
         {/* View Mode Toggle */}
-        <div 
+        <div
           style={{
             display: 'flex',
-            background: 'var(--bg-alt)',
+            background: 'var(--bg-tint-subtle)',
             padding: '3px',
-            borderRadius: '6px',
+            borderRadius: 'var(--radius-sm)',
             border: '1px solid var(--border-color)'
           }}
         >
@@ -100,9 +99,8 @@ export default function PropertySortBar({
             style={{
               padding: '6px 10px',
               borderRadius: '4px',
-              background: viewMode === 'grid' ? '#FFFFFF' : 'transparent',
-              color: viewMode === 'grid' ? 'var(--primary)' : 'var(--text-muted)',
-              boxShadow: viewMode === 'grid' ? 'var(--shadow-xs)' : 'none'
+              background: viewMode === 'grid' ? 'var(--navy)' : 'transparent',
+              color: viewMode === 'grid' ? 'var(--white)' : 'var(--text-muted)'
             }}
           >
             <LayoutGrid size={16} />
@@ -114,9 +112,8 @@ export default function PropertySortBar({
             style={{
               padding: '6px 10px',
               borderRadius: '4px',
-              background: viewMode === 'list' ? '#FFFFFF' : 'transparent',
-              color: viewMode === 'list' ? 'var(--primary)' : 'var(--text-muted)',
-              boxShadow: viewMode === 'list' ? 'var(--shadow-xs)' : 'none'
+              background: viewMode === 'list' ? 'var(--navy)' : 'transparent',
+              color: viewMode === 'list' ? 'var(--white)' : 'var(--text-muted)'
             }}
           >
             <List size={16} />
@@ -128,9 +125,8 @@ export default function PropertySortBar({
             style={{
               padding: '6px 10px',
               borderRadius: '4px',
-              background: viewMode === 'map' ? '#FFFFFF' : 'transparent',
-              color: viewMode === 'map' ? 'var(--primary)' : 'var(--text-muted)',
-              boxShadow: viewMode === 'map' ? 'var(--shadow-xs)' : 'none'
+              background: viewMode === 'map' ? 'var(--navy)' : 'transparent',
+              color: viewMode === 'map' ? 'var(--white)' : 'var(--text-muted)'
             }}
           >
             <Map size={16} />

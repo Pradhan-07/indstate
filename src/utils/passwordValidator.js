@@ -8,7 +8,7 @@ export function calculatePasswordStrength(password = '') {
     return {
       score: 0,
       label: 'Too short',
-      color: '#CBD5E1',
+      color: 'var(--border-color)',
       rules: {
         length: false,
         uppercase: false,
@@ -28,7 +28,6 @@ export function calculatePasswordStrength(password = '') {
     special: /[^A-Za-z0-9]/.test(password)
   };
 
-  // Base requirement: length >= 8, uppercase, lowercase, number
   const baseValid = rules.length && rules.uppercase && rules.lowercase && rules.number;
 
   let score = 0;
@@ -39,20 +38,20 @@ export function calculatePasswordStrength(password = '') {
   if (rules.special) score++;
 
   let label = 'Weak';
-  let color = '#EF4444'; // Red
+  let color = 'color-mix(in srgb, var(--navy) 35%, white)';
 
   if (score <= 2) {
     label = 'Weak';
-    color = '#EF4444';
+    color = 'color-mix(in srgb, var(--navy) 35%, white)';
   } else if (score === 3) {
     label = 'Fair';
-    color = '#F59E0B'; // Amber
+    color = 'var(--brass)';
   } else if (score === 4) {
     label = 'Good';
-    color = '#B5642B'; // INDSTATE Bronze/Saffron
+    color = 'var(--brass)';
   } else if (score >= 5) {
     label = 'Strong';
-    color = '#1F5F4A'; // INDSTATE Forest Green
+    color = 'var(--navy)';
   }
 
   return {

@@ -1,26 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import ScrollReveal from '../common/ScrollReveal';
 
-export function PropertyCard({ type, innerRef, cardWidth = 380, cardHeight = 295 }) {
+export function PropertyTypeCard({ type, innerRef, cardWidth = 360, cardHeight = 270 }) {
   return (
     <div
       ref={innerRef}
+      className="property-type-card"
       style={{
         width: `${cardWidth}px`,
         height: `${cardHeight}px`,
-        borderRadius: '20px',
+        borderRadius: 'var(--radius-lg)',
         position: 'relative',
         overflow: 'hidden',
-        background: '#0F172A',
+        background: 'var(--navy)',
         flexShrink: 0,
-        boxShadow: '0 10px 28px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05)',
-        border: '1.5px solid rgba(255, 255, 255, 0.20)',
-        transformStyle: 'preserve-3d',
-        willChange: 'transform',
+        boxShadow: 'var(--shadow-sm)',
+        border: '1px solid var(--border-color)',
         userSelect: 'none',
-        transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
+        transition: 'border-color 0.22s ease, box-shadow 0.22s ease',
       }}
     >
       <Link
@@ -33,47 +32,64 @@ export function PropertyCard({ type, innerRef, cardWidth = 380, cardHeight = 295
           textDecoration: 'none',
         }}
       >
-        {/* Full-bleed property image */}
         <img
           src={type.image}
           alt={type.name}
           loading="lazy"
+          className="property-type-img"
           style={{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
             objectPosition: 'center',
             display: 'block',
+            transition: 'transform 0.4s var(--ease-smooth)'
           }}
         />
 
-        {/* Subtle bottom gradient overlay for category label readability */}
+        {/* Full-Card Soft Translucent Navy Gradient Overlay */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, color-mix(in srgb, var(--navy) 4%, transparent) 0%, color-mix(in srgb, var(--navy) 14%, transparent) 52%, color-mix(in srgb, var(--navy) 78%, transparent) 100%)',
+            pointerEvents: 'none'
+          }}
+        />
+
+        {/* Caption Over Gradient */}
         <div
           style={{
             position: 'absolute',
             bottom: 0,
             left: 0,
             right: 0,
-            padding: '36px 20px 20px',
-            background: 'linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.35) 55%, transparent 100%)',
+            padding: '16px 18px',
             pointerEvents: 'none',
             display: 'flex',
-            alignItems: 'flex-end',
+            alignItems: 'center',
+            justifyContent: 'space-between'
           }}
         >
           <span
             style={{
-              color: '#FFFFFF',
-              fontFamily: 'Outfit, sans-serif',
+              color: 'var(--white)',
+              fontFamily: 'var(--font-display)',
               fontSize: '17px',
               fontWeight: 600,
-              letterSpacing: '-0.01em',
               lineHeight: 1.3,
-              textShadow: '0 1px 3px rgba(0, 0, 0, 0.4)',
             }}
           >
             {type.name}
           </span>
+          <span
+            style={{
+              width: '18px',
+              height: '2px',
+              background: 'var(--brass)',
+              flexShrink: 0
+            }}
+          />
         </div>
       </Link>
     </div>
@@ -84,64 +100,63 @@ export default function PropertyTypes() {
   const containerRef = useRef(null);
   const trackRef = useRef(null);
   const cardsRef = useRef([]);
-  const containerWidthRef = useRef(1200);
   const scrollPosRef = useRef(0);
   const isPausedRef = useRef(false);
   const animFrameRef = useRef(null);
 
   const types = [
     {
-      id: "apartments",
-      name: "Apartments & Flats",
-      url: "/properties?type=Apartment",
-      image: "/categories/apartments.jpg"
+      id: 'apartments',
+      name: 'Apartments & Flats',
+      url: '/properties?type=Apartment',
+      image: '/categories/apartments.jpg'
     },
     {
-      id: "villas",
-      name: "Luxury Independent Villas",
-      url: "/properties?type=Independent+Villa",
-      image: "/categories/villas.jpg"
+      id: 'villas',
+      name: 'Luxury Independent Villas',
+      url: '/properties?type=Independent+Villa',
+      image: '/categories/villas.jpg'
     },
     {
-      id: "penthouses",
-      name: "Sky Penthouses",
-      url: "/properties?type=Penthouse",
-      image: "/categories/penthouses.jpg"
+      id: 'penthouses',
+      name: 'Sky Penthouses',
+      url: '/properties?type=Penthouse',
+      image: '/categories/penthouses.jpg'
     },
     {
-      id: "builder-floors",
-      name: "Builder Floors",
-      url: "/properties?type=Builder+Floor",
-      image: "/categories/builder_floors.jpg"
+      id: 'builder-floors',
+      name: 'Builder Floors',
+      url: '/properties?type=Builder+Floor',
+      image: '/categories/builder_floors.jpg'
     },
     {
-      id: "commercial",
-      name: "Commercial Offices",
-      url: "/properties?type=Commercial+Office",
-      image: "/categories/commercial.jpg"
+      id: 'commercial',
+      name: 'Commercial Offices',
+      url: '/properties?type=Commercial+Office',
+      image: '/categories/commercial.jpg'
     },
     {
-      id: "farm-plots",
-      name: "Residential & Farm Plots",
-      url: "/properties?type=Residential+Plot",
-      image: "/categories/farm_plots.jpg"
+      id: 'farm-plots',
+      name: 'Residential & Farm Plots',
+      url: '/properties?type=Residential+Plot',
+      image: '/categories/farm_plots.jpg'
     },
     {
-      id: "pg-coliving",
-      name: "PG & Co-Living Suites",
-      url: "/properties?type=PG+/+Shared+Living",
-      image: "/categories/pg_coliving.jpg"
+      id: 'pg-coliving',
+      name: 'PG & Co-Living Suites',
+      url: '/properties?type=PG+/+Shared+Living',
+      image: '/categories/pg_coliving.jpg'
     }
   ];
 
   const [dim, setDim] = useState(() => {
     if (typeof window !== 'undefined') {
       const w = window.innerWidth;
-      if (w <= 480) return { width: Math.min(275, Math.floor(w * 0.72)), height: 215, gap: 14, paddingLeft: 20 };
-      if (w <= 768) return { width: 290, height: 230, gap: 18, paddingLeft: 30 };
-      if (w <= 1024) return { width: 330, height: 260, gap: 22, paddingLeft: 40 };
+      if (w <= 480) return { width: Math.min(275, Math.floor(w * 0.72)), height: 210, gap: 16, paddingLeft: 20 };
+      if (w <= 768) return { width: 290, height: 225, gap: 18, paddingLeft: 24 };
+      if (w <= 1024) return { width: 320, height: 245, gap: 22, paddingLeft: 32 };
     }
-    return { width: 380, height: 295, gap: 28, paddingLeft: 60 };
+    return { width: 360, height: 270, gap: 24, paddingLeft: 48 };
   });
 
   const CARD_WIDTH = dim.width;
@@ -161,16 +176,13 @@ export default function PropertyTypes() {
     const handleResize = () => {
       const w = window.innerWidth;
       if (w <= 480) {
-        setDim({ width: Math.min(275, Math.floor(w * 0.72)), height: 215, gap: 14, paddingLeft: 20 });
+        setDim({ width: Math.min(275, Math.floor(w * 0.72)), height: 210, gap: 16, paddingLeft: 20 });
       } else if (w <= 768) {
-        setDim({ width: 290, height: 230, gap: 18, paddingLeft: 30 });
+        setDim({ width: 290, height: 225, gap: 18, paddingLeft: 24 });
       } else if (w <= 1024) {
-        setDim({ width: 330, height: 260, gap: 22, paddingLeft: 40 });
+        setDim({ width: 320, height: 245, gap: 22, paddingLeft: 32 });
       } else {
-        setDim({ width: 380, height: 295, gap: 28, paddingLeft: 60 });
-      }
-      if (containerRef.current) {
-        containerWidthRef.current = containerRef.current.clientWidth;
+        setDim({ width: 360, height: 270, gap: 24, paddingLeft: 48 });
       }
     };
     handleResize();
@@ -180,13 +192,12 @@ export default function PropertyTypes() {
 
   useEffect(() => {
     let lastTime = performance.now();
-    const SPEED_PPS = 55;
+    const SPEED_PPS = 48;
 
     const updateMarquee = (currentTime) => {
       const dt = (currentTime - lastTime) / 1000;
       lastTime = currentTime;
 
-      // Only advance position if cursor is not hovering on the carousel
       if (!isPausedRef.current) {
         if (dt > 0 && dt < 0.1) {
           scrollPosRef.current += SPEED_PPS * dt;
@@ -196,36 +207,9 @@ export default function PropertyTypes() {
         }
       }
 
-      // 1. Move track
       if (trackRef.current) {
         trackRef.current.style.transform = `translate3d(-${scrollPosRef.current}px, 0, 0)`;
       }
-
-      // 2. Subtle 3D tilt curve calculation (based on math, no layout reflows)
-      const containerW = containerWidthRef.current || 1200;
-      const screenCenter = containerW / 2;
-
-      cardsRef.current.forEach((cardEl, idx) => {
-        if (!cardEl) return;
-        const cardCenterScreen = PADDING_LEFT + idx * (CARD_WIDTH + CARD_GAP) + CARD_WIDTH / 2 - scrollPosRef.current;
-
-        // Skip cards outside the visible screen buffer
-        if (cardCenterScreen < -CARD_WIDTH || cardCenterScreen > containerW + CARD_WIDTH) {
-          return;
-        }
-
-        const u = (cardCenterScreen - screenCenter) / (containerW * 0.55);
-        const clampedU = Math.max(-1.3, Math.min(1.3, u));
-
-        // Subtle tilt angle: -9.5deg to +9.5deg
-        const rotY = -clampedU * 9.5;
-        // Subtle scale: 0.95 to 1.0
-        const scale = 1.0 - Math.abs(clampedU) * 0.045;
-        const zIndex = Math.round(100 - Math.abs(clampedU) * 30);
-
-        cardEl.style.transform = `perspective(1200px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        cardEl.style.zIndex = zIndex;
-      });
 
       animFrameRef.current = requestAnimationFrame(updateMarquee);
     };
@@ -237,7 +221,7 @@ export default function PropertyTypes() {
         cancelAnimationFrame(animFrameRef.current);
       }
     };
-  }, [SINGLE_SET_WIDTH, PADDING_LEFT, CARD_WIDTH, CARD_GAP]);
+  }, [SINGLE_SET_WIDTH]);
 
   const handleManualScroll = (direction) => {
     const delta = (CARD_WIDTH + CARD_GAP) * direction;
@@ -248,14 +232,10 @@ export default function PropertyTypes() {
   };
 
   return (
-    <section style={{ padding: '80px 0 110px', background: 'var(--bg-page)', overflow: 'hidden', contain: 'paint' }}>
+    <section style={{ padding: '76px 0 96px', background: 'var(--bg-tint-subtle)', overflow: 'hidden' }}>
       <div className="container" style={{ position: 'relative' }}>
-        <ScrollReveal y={24} duration={0.65}>
-          <div className="section-header" style={{ marginBottom: '36px' }}>
-            <span className="section-tag">
-              <Building2 size={13} />
-              Categories
-            </span>
+        <ScrollReveal y={14} duration={0.5}>
+          <div className="section-header" style={{ marginBottom: '32px' }}>
             <h2 className="section-title">Discover By Property Type</h2>
             <p className="section-subtitle">
               Find the right format of residential and commercial real estate tailored to your lifestyle and budget.
@@ -263,87 +243,54 @@ export default function PropertyTypes() {
           </div>
         </ScrollReveal>
 
-        <div 
+        <div
           className="property-types-nav-btns"
           style={{
             position: 'absolute',
             right: '20px',
             top: '20px',
             display: 'flex',
-            gap: '10px',
+            gap: '8px',
             zIndex: 10
           }}
         >
           <button
             onClick={() => handleManualScroll(-1)}
             aria-label="Previous Category"
+            className="btn btn-outline"
             style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: '50%',
-              background: '#FFFFFF',
-              border: '1px solid rgba(15, 23, 42, 0.1)',
-              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.06)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              color: 'var(--primary)',
-              transition: 'background 0.2s ease, color 0.2s ease'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'var(--saffron)';
-              e.currentTarget.style.color = '#FFFFFF';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#FFFFFF';
-              e.currentTarget.style.color = 'var(--primary)';
+              width: '40px',
+              height: '40px',
+              padding: 0,
+              borderRadius: 'var(--radius-md)'
             }}
           >
-            <ChevronLeft size={20} />
+            <ChevronLeft size={19} color="var(--navy)" />
           </button>
           <button
             onClick={() => handleManualScroll(1)}
             aria-label="Next Category"
+            className="btn btn-outline"
             style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: '50%',
-              background: '#FFFFFF',
-              border: '1px solid rgba(15, 23, 42, 0.1)',
-              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.06)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              color: 'var(--primary)',
-              transition: 'background 0.2s ease, color 0.2s ease'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'var(--saffron)';
-              e.currentTarget.style.color = '#FFFFFF';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#FFFFFF';
-              e.currentTarget.style.color = 'var(--primary)';
+              width: '40px',
+              height: '40px',
+              padding: 0,
+              borderRadius: 'var(--radius-md)'
             }}
           >
-            <ChevronRight size={20} />
+            <ChevronRight size={19} color="var(--navy)" />
           </button>
         </div>
       </div>
 
-      <div 
+      <div
         ref={containerRef}
         onMouseEnter={() => { isPausedRef.current = true; }}
         onMouseLeave={() => { isPausedRef.current = false; }}
         style={{
           width: '100%',
           overflow: 'hidden',
-          contain: 'paint',
-          perspective: '1400px',
-          perspectiveOrigin: 'center center',
-          padding: '24px 0 44px',
+          padding: '16px 0 28px',
         }}
       >
         <div
@@ -353,12 +300,11 @@ export default function PropertyTypes() {
             gap: `${CARD_GAP}px`,
             width: 'max-content',
             paddingLeft: `${PADDING_LEFT}px`,
-            transformStyle: 'preserve-3d',
             willChange: 'transform',
           }}
         >
           {carouselItems.map((t, idx) => (
-            <PropertyCard
+            <PropertyTypeCard
               key={`${t.setKey}-${t.id}`}
               type={t}
               innerRef={(el) => (cardsRef.current[idx] = el)}
@@ -369,6 +315,13 @@ export default function PropertyTypes() {
         </div>
       </div>
       <style>{`
+        .property-type-card:hover {
+          border-color: var(--brass) !important;
+          box-shadow: var(--shadow-md) !important;
+        }
+        .property-type-card:hover .property-type-img {
+          transform: scale(1.04);
+        }
         @media (max-width: 768px) {
           .property-types-nav-btns {
             display: none !important;

@@ -18,15 +18,14 @@ export default function PasswordStrengthIndicator({ password = '' }) {
 
   return (
     <div style={{ marginTop: '8px', marginBottom: '14px' }}>
-      {/* Strength Bar */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Password Strength</span>
-        <span style={{ fontSize: '11px', fontWeight: 700, color }}>{label}</span>
+        <span style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>Password Strength</span>
+        <span style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--navy)' }}>{label}</span>
       </div>
 
       <div style={{ display: 'flex', gap: '4px', height: '4px', marginBottom: '8px' }}>
         {[1, 2, 3, 4].map((level) => {
-          const filled = score >= (level === 4 ? 4 : level);
+          const filled = score >= level;
           return (
             <div
               key={level}
@@ -42,33 +41,33 @@ export default function PasswordStrengthIndicator({ password = '' }) {
         })}
       </div>
 
-      {/* Checklist */}
-      <div 
-        style={{ 
-          display: 'grid', 
-          gridTemplateColumns: '1fr 1fr', 
-          gap: '4px 10px', 
-          fontSize: '11px', 
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: '4px 10px',
+          fontSize: '11.5px',
           marginTop: '6px',
-          background: 'var(--bg-alt)',
+          background: 'var(--bg-tint-subtle)',
+          border: '1px solid var(--border-light)',
           padding: '8px 10px',
           borderRadius: 'var(--radius-sm)'
         }}
       >
         {ruleItems.map((item) => (
-          <div 
-            key={item.key} 
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '5px', 
-              color: item.met ? 'var(--rera-green)' : 'var(--text-muted)' 
+          <div
+            key={item.key}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '5px',
+              color: item.met ? 'var(--navy)' : 'var(--text-muted)'
             }}
           >
             {item.met ? (
-              <Check size={12} strokeWidth={3} color="var(--rera-green)" />
+              <Check size={12} strokeWidth={2.5} color="var(--brass)" />
             ) : (
-              <X size={12} color="#94A3B8" />
+              <X size={12} color="var(--text-muted)" />
             )}
             <span style={{ fontWeight: item.met ? 600 : 400 }}>{item.text}</span>
           </div>

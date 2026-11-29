@@ -2,21 +2,21 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 /**
- * ScrollReveal component - Crevix Framer style reveal animation
- * Triggers fade + slide up smoothly when element enters viewport
+ * ScrollReveal component
+ * Triggers subtle fade + slide up smoothly when element enters viewport.
  */
 export default function ScrollReveal({
   children,
   delay = 0,
-  duration = 0.6,
-  y = 24,
+  duration = 0.5,
+  y = 14,
   x = 0,
   className = '',
   style = {},
   cascade = false,
-  staggerDelay = 0.08,
+  staggerDelay = 0.06,
 }) {
-  const crevixEase = [0.16, 1, 0.3, 1];
+  const smoothEase = [0.22, 1, 0.36, 1];
 
   if (cascade) {
     return (
@@ -42,7 +42,7 @@ export default function ScrollReveal({
       viewport={{ once: true, margin: '-40px' }}
       transition={{
         duration,
-        ease: crevixEase,
+        ease: smoothEase,
         delay,
       }}
     >
@@ -52,17 +52,17 @@ export default function ScrollReveal({
 }
 
 /**
- * ScrollRevealItem component - for children inside a cascaded ScrollReveal container
+ * ScrollRevealItem component - for children inside a cascaded ScrollReveal container.
  */
 export function ScrollRevealItem({
   children,
-  y = 24,
+  y = 14,
   x = 0,
-  duration = 0.6,
+  duration = 0.5,
   className = '',
   style = {},
 }) {
-  const crevixEase = [0.16, 1, 0.3, 1];
+  const smoothEase = [0.22, 1, 0.36, 1];
 
   const variants = {
     hidden: { opacity: 0, y, x },
@@ -72,7 +72,7 @@ export function ScrollRevealItem({
       x: 0,
       transition: {
         duration,
-        ease: crevixEase,
+        ease: smoothEase,
       },
     },
   };

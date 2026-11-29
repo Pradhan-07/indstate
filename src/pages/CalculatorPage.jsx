@@ -24,10 +24,6 @@ export default function CalculatorPage() {
     <div style={{ padding: '40px 0 80px 0', background: 'var(--bg-page)' }}>
       <div className="container" style={{ maxWidth: '1040px' }}>
         <div className="section-header">
-          <span className="section-tag">
-            <Calculator size={13} />
-            Financial Planning
-          </span>
           <h1 className="section-title">Indian Home Loan EMI & Eligibility Calculator</h1>
           <p className="section-subtitle">
             Accurate calculations based on RBI repo-linked benchmarks and major Indian commercial bank interest rates.
@@ -37,7 +33,7 @@ export default function CalculatorPage() {
         {/* 2-Column Calculator Box */}
         <div 
           style={{
-            background: '#FFFFFF',
+            background: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
             border: '1px solid var(--border-color)',
             padding: 'clamp(16px, 4vw, 36px)',
@@ -55,7 +51,7 @@ export default function CalculatorPage() {
           >
             {/* Left: Interactive Controls */}
             <div>
-              <h3 style={{ fontSize: '20px', color: 'var(--primary)', marginBottom: '24px' }}>
+              <h3 style={{ fontSize: '20px', color: 'var(--navy)', marginBottom: '24px' }}>
                 Loan Parameters (INR ₹)
               </h3>
 
@@ -65,7 +61,7 @@ export default function CalculatorPage() {
                   <label style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)' }}>
                     Desired Loan Amount
                   </label>
-                  <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--primary)' }}>
+                  <span style={{ fontSize: '18px', fontWeight: 600, color: 'var(--navy)' }}>
                     {formatFullINR(loanAmount)} ({formatIndianPrice(loanAmount)})
                   </span>
                 </div>
@@ -76,7 +72,7 @@ export default function CalculatorPage() {
                   step={500000}
                   value={loanAmount}
                   onChange={e => setLoanAmount(Number(e.target.value))}
-                  style={{ width: '100%', accentColor: 'var(--saffron)' }}
+                  style={{ width: '100%', accentColor: 'var(--navy)' }}
                 />
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
                   <span>₹10 Lakh</span>
@@ -92,7 +88,7 @@ export default function CalculatorPage() {
                   <label style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)' }}>
                     Interest Rate (% per annum)
                   </label>
-                  <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--primary)' }}>
+                  <span style={{ fontSize: '18px', fontWeight: 600, color: 'var(--navy)' }}>
                     {interestRate.toFixed(2)}% p.a.
                   </span>
                 </div>
@@ -103,7 +99,7 @@ export default function CalculatorPage() {
                   step={0.05}
                   value={interestRate}
                   onChange={e => setInterestRate(Number(e.target.value))}
-                  style={{ width: '100%', accentColor: 'var(--primary)' }}
+                  style={{ width: '100%', accentColor: 'var(--navy)' }}
                 />
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
                   <span>7.5% (Repo linked)</span>
@@ -118,7 +114,7 @@ export default function CalculatorPage() {
                   <label style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)' }}>
                     Tenure (Years)
                   </label>
-                  <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--primary)' }}>
+                  <span style={{ fontSize: '18px', fontWeight: 600, color: 'var(--navy)' }}>
                     {tenureYears} Years ({tenureYears * 12} Installments)
                   </span>
                 </div>
@@ -128,7 +124,7 @@ export default function CalculatorPage() {
                   max={30}
                   value={tenureYears}
                   onChange={e => setTenureYears(Number(e.target.value))}
-                  style={{ width: '100%', accentColor: 'var(--primary)' }}
+                  style={{ width: '100%', accentColor: 'var(--navy)' }}
                 />
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
                   <span>5 Yrs</span>
@@ -154,9 +150,9 @@ export default function CalculatorPage() {
                         borderRadius: '6px',
                         fontSize: '12px',
                         fontWeight: 600,
-                        border: interestRate === b.rate ? '1.5px solid var(--saffron)' : '1px solid var(--border-color)',
-                        background: interestRate === b.rate ? 'var(--saffron-light)' : 'var(--bg-page)',
-                        color: interestRate === b.rate ? 'var(--saffron)' : 'var(--text-main)',
+                        border: interestRate === b.rate ? '1.5px solid var(--brass)' : '1px solid var(--border-color)',
+                        background: interestRate === b.rate ? 'var(--bg-brass-tint)' : 'var(--bg-page)',
+                        color: interestRate === b.rate ? 'var(--navy)' : 'var(--text-main)',
                         transition: 'var(--transition)'
                       }}
                     >
@@ -170,22 +166,22 @@ export default function CalculatorPage() {
             {/* Right: EMI Output Box */}
             <div 
               style={{
-                background: 'var(--bg-alt)',
+                background: 'var(--bg-tint-subtle)',
                 borderRadius: 'var(--radius-lg)',
                 padding: 'clamp(18px, 4vw, 36px)',
                 border: '1.5px solid var(--border-color)',
                 textAlign: 'center'
               }}
             >
-              <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-muted)' }}>
                 MONTHLY EMI PAYABLE
               </span>
               <div 
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: 'clamp(28px, 6vw, 44px)',
-                  fontWeight: 800,
-                  color: 'var(--primary)',
+                  fontWeight: 600,
+                  color: 'var(--navy)',
                   margin: '10px 0 20px 0',
                   wordBreak: 'break-word'
                 }}
@@ -197,28 +193,28 @@ export default function CalculatorPage() {
               {/* Progress Bar (Principal vs Interest) */}
               <div style={{ marginBottom: '24px' }}>
                 <div style={{ height: '10px', borderRadius: '6px', overflow: 'hidden', display: 'flex', marginBottom: '8px' }}>
-                  <div style={{ width: `${emiData.principalPercentage}%`, background: 'var(--primary)' }} />
-                  <div style={{ width: `${emiData.interestPercentage}%`, background: 'var(--saffron)' }} />
+                  <div style={{ width: `${emiData.principalPercentage}%`, background: 'var(--navy)' }} />
+                  <div style={{ width: `${emiData.interestPercentage}%`, background: 'var(--brass)' }} />
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                  <span style={{ color: 'var(--primary)', fontWeight: 600 }}>● Principal: {emiData.principalPercentage}%</span>
-                  <span style={{ color: 'var(--saffron)', fontWeight: 600 }}>● Interest: {emiData.interestPercentage}%</span>
+                  <span style={{ color: 'var(--navy)', fontWeight: 600 }}>● Principal: {emiData.principalPercentage}%</span>
+                  <span style={{ color: 'var(--navy)', fontWeight: 600 }}>● Interest: {emiData.interestPercentage}%</span>
                 </div>
               </div>
 
               {/* Detail Metrics */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', background: '#FFFFFF', padding: '16px', borderRadius: '8px', border: '1px solid var(--border-color)', marginBottom: '20px', fontSize: '13px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', background: 'var(--white)', padding: '16px', borderRadius: '8px', border: '1px solid var(--border-color)', marginBottom: '20px', fontSize: '13px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Total Principal Amount:</span>
                   <strong>{formatFullINR(emiData.principal)}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Total Interest Payable:</span>
-                  <strong style={{ color: 'var(--saffron)' }}>{formatFullINR(emiData.totalInterest)}</strong>
+                  <strong style={{ color: 'var(--navy)' }}>{formatFullINR(emiData.totalInterest)}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--border-light)', paddingTop: '8px' }}>
-                  <span style={{ fontWeight: 700 }}>Total Payment (Prin + Int):</span>
-                  <strong style={{ fontSize: '15px', color: 'var(--primary)' }}>{formatFullINR(emiData.totalPayment)}</strong>
+                  <span style={{ fontWeight: 600 }}>Total Payment (Prin + Int):</span>
+                  <strong style={{ fontSize: '15px', color: 'var(--navy)' }}>{formatFullINR(emiData.totalPayment)}</strong>
                 </div>
               </div>
 
@@ -233,7 +229,7 @@ export default function CalculatorPage() {
         {/* Loan Eligibility Estimator Block */}
         <div 
           style={{
-            background: '#FFFFFF',
+            background: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
             border: '1px solid var(--border-color)',
             padding: '36px',
@@ -241,8 +237,8 @@ export default function CalculatorPage() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-            <Banknote size={24} color="var(--rera-green)" />
-            <h2 style={{ fontSize: '22px', color: 'var(--primary)' }}>
+            <Banknote size={24} color="var(--brass)" />
+            <h2 style={{ fontSize: '22px', color: 'var(--navy)' }}>
               Check Your Home Loan Eligibility
             </h2>
           </div>
@@ -283,17 +279,17 @@ export default function CalculatorPage() {
             {/* Eligibility Result Box */}
             <div 
               style={{
-                background: 'var(--rera-green-light)',
-                border: '1.5px solid var(--rera-green-border)',
+                background: 'var(--bg-tint-subtle)',
+                border: '1px solid var(--border-brass)',
                 borderRadius: 'var(--radius-md)',
                 padding: '28px',
                 textAlign: 'center'
               }}
             >
-              <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', color: 'var(--rera-green)' }}>
+              <span style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.8px', color: 'var(--navy)' }}>
                 MAXIMUM ELIGIBLE HOME LOAN
               </span>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '36px', fontWeight: 800, color: 'var(--rera-green)', margin: '8px 0' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '36px', fontWeight: 600, color: 'var(--navy)', margin: '8px 0' }}>
                 {formatFullINR(eligibleLoan)}
               </div>
               <span style={{ fontSize: '13px', color: 'var(--text-body)', display: 'block', marginBottom: '16px' }}>

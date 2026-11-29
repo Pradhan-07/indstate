@@ -15,7 +15,7 @@ export default function ComparePage() {
       <div style={{ padding: '80px 0', background: 'var(--bg-page)', textAlign: 'center' }}>
         <div className="container">
           <Scale size={56} color="var(--text-muted)" style={{ margin: '0 auto 16px auto' }} />
-          <h1 style={{ fontSize: '28px', color: 'var(--primary)', marginBottom: '8px' }}>
+          <h1 style={{ fontSize: '28px', color: 'var(--navy)', marginBottom: '8px' }}>
             No Properties Selected for Comparison
           </h1>
           <p style={{ fontSize: '15px', color: 'var(--text-muted)', maxWidth: '480px', margin: '0 auto 24px auto' }}>
@@ -40,11 +40,7 @@ export default function ComparePage() {
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px' }}>
           <div>
-            <span className="section-tag">
-              <Scale size={13} />
-              Side-By-Side Analysis
-            </span>
-            <h1 style={{ fontSize: '28px', color: 'var(--primary)', marginTop: '4px' }}>
+            <h1 style={{ fontSize: '28px', color: 'var(--navy)', marginTop: '4px' }}>
               Compare Properties ({compareList.length}/4)
             </h1>
           </div>
@@ -64,7 +60,7 @@ export default function ComparePage() {
         {/* Comparison Matrix Table */}
         <div 
           style={{
-            background: '#FFFFFF',
+            background: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
             border: '1px solid var(--border-color)',
             overflowX: 'auto',
@@ -73,7 +69,7 @@ export default function ComparePage() {
         >
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '700px' }}>
             <thead>
-              <tr style={{ borderBottom: '2px solid var(--border-color)', background: 'var(--bg-alt)' }}>
+              <tr style={{ borderBottom: '2px solid var(--border-color)', background: 'var(--bg-tint-subtle)' }}>
                 <th style={{ padding: '20px', width: '220px', fontSize: '13px', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
                   PROPERTY OVERVIEW
                 </th>
@@ -91,8 +87,8 @@ export default function ComparePage() {
                           position: 'absolute',
                           top: '8px',
                           right: '8px',
-                          background: 'rgba(0,0,0,0.6)',
-                          color: '#fff',
+                          background: 'var(--navy)',
+                          color: 'var(--white)',
                           borderRadius: '50%',
                           width: '26px',
                           height: '26px',
@@ -105,10 +101,10 @@ export default function ComparePage() {
                         <X size={15} />
                       </button>
                     </div>
-                    <h4 style={{ fontSize: '15px', color: 'var(--primary)', marginBottom: '4px', lineHeight: 1.3 }}>
+                    <h4 style={{ fontSize: '15px', color: 'var(--navy)', marginBottom: '4px', lineHeight: 1.3 }}>
                       <Link to={`/property/${prop.id}`}>{prop.title}</Link>
                     </h4>
-                    <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--saffron)' }}>
+                    <div style={{ fontSize: '18px', fontWeight: 600, color: 'var(--brass)' }}>
                       {formatIndianPrice(prop.price, prop.purpose === 'Rent')}
                     </div>
                   </th>
@@ -125,7 +121,7 @@ export default function ComparePage() {
                 {compareList.map(prop => (
                   <td key={prop.id} style={{ padding: '14px 20px', fontSize: '13px' }}>
                     {prop.isReraVerified ? (
-                      <span style={{ color: 'var(--rera-green)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ color: 'var(--navy)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <ShieldCheck size={16} /> Verified ({prop.reraNumber})
                       </span>
                     ) : (
@@ -141,7 +137,7 @@ export default function ComparePage() {
                   Price / Sq.Ft.
                 </td>
                 {compareList.map(prop => (
-                  <td key={prop.id} style={{ padding: '14px 20px', fontSize: '13px', fontWeight: 700 }}>
+                  <td key={prop.id} style={{ padding: '14px 20px', fontSize: '13px', fontWeight: 600 }}>
                     {prop.pricePerSqFt ? `₹${formatIndianNumber(prop.pricePerSqFt)} / sq.ft.` : 'N/A'}
                   </td>
                 ))}
@@ -242,11 +238,11 @@ export default function ComparePage() {
                     return (
                       <td key={prop.id} style={{ padding: '12px 20px', fontSize: '13px' }}>
                         {hasAmenity ? (
-                          <span style={{ color: 'var(--rera-green)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <span style={{ color: 'var(--navy)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                             <Check size={16} /> Yes
                           </span>
                         ) : (
-                          <span style={{ color: '#94A3B8' }}>—</span>
+                          <span style={{ color: 'var(--text-muted)' }}>—</span>
                         )}
                       </td>
                     );

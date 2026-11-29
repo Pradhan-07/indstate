@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Building, ShieldCheck, AlertCircle, User, Phone, X } from 'lucide-react';
+import { ShieldCheck, AlertCircle, X } from 'lucide-react';
 import { INDIAN_STATES, UNION_TERRITORIES } from '../../data/indianStatesAndCities';
 import IndstateLogo from '../common/IndstateLogo';
 
@@ -11,7 +11,6 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
   const [error, setError] = useState('');
   const [dismissed, setDismissed] = useState(false);
 
-  // Prefill name or phone when user session arrives
   useEffect(() => {
     if (user) {
       const metaName = user.user_metadata?.full_name || user.user_metadata?.name || user.name || '';
@@ -24,7 +23,6 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
 
   if (!isOpen || dismissed) return null;
 
-  // Selected state's major cities for smart autocomplete
   const stateObj = INDIAN_STATES.find(s => s.name === selectedState);
   const citySuggestions = stateObj ? stateObj.cities.map(c => c.name) : [];
 
@@ -55,22 +53,22 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
 
   return (
     <div className="modal-overlay" style={{ zIndex: 10000 }}>
-      <div 
-        className="modal-content" 
+      <div
+        className="modal-content"
         onClick={e => e.stopPropagation()}
         style={{ maxWidth: '460px', padding: '32px', position: 'relative' }}
       >
-        <button 
+        <button
           onClick={handleSkip}
           aria-label="Close"
-          style={{ 
-            position: 'absolute', 
-            top: '16px', 
-            right: '16px', 
-            background: 'none', 
-            border: 'none', 
-            color: 'var(--text-muted)',
-            cursor: 'pointer' 
+          style={{
+            position: 'absolute',
+            top: '16px',
+            right: '16px',
+            background: 'none',
+            border: 'none',
+            color: 'var(--navy)',
+            cursor: 'pointer'
           }}
         >
           <X size={18} />
@@ -80,7 +78,7 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
           <div style={{ marginBottom: '12px' }}>
             <IndstateLogo height={38} />
           </div>
-          <h3 style={{ fontSize: '20px', color: 'var(--primary)', fontWeight: 700, margin: 0 }}>
+          <h3 style={{ fontSize: '20px', color: 'var(--navy)', fontWeight: 600, margin: 0 }}>
             Complete your INDSTATE profile
           </h3>
           <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '6px', marginBottom: 0 }}>
@@ -89,32 +87,31 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
         </div>
 
         {error && (
-          <div 
+          <div
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
               padding: '10px 14px',
-              background: '#FEF2F2',
-              border: '1px solid #FCA5A5',
+              background: 'var(--bg-brass-tint)',
+              border: '1px solid var(--brass)',
               borderRadius: 'var(--radius-md)',
-              color: '#DC2626',
+              color: 'var(--navy)',
               fontSize: '13px',
               marginBottom: '16px'
             }}
           >
-            <AlertCircle size={16} style={{ flexShrink: 0 }} />
+            <AlertCircle size={16} color="var(--brass)" style={{ flexShrink: 0 }} />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit}>
-          {/* Full Name */}
           <div style={{ marginBottom: '14px' }}>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px', color: 'var(--navy)' }}>
               Full Name
             </label>
-            <input 
+            <input
               type="text"
               placeholder="Enter your full name"
               value={fullName}
@@ -123,17 +120,17 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: 'var(--radius-md)',
-                border: '1.5px solid var(--border-color)',
+                border: '1px solid var(--border-color)',
                 fontSize: '14px',
-                outline: 'none'
+                outline: 'none',
+                color: 'var(--navy)'
               }}
             />
           </div>
 
-          {/* State * (Compulsory) */}
           <div style={{ marginBottom: '14px' }}>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
-              State * <span style={{ color: '#DC2626' }}>(Required)</span>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px', color: 'var(--navy)' }}>
+              State * <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>(Required)</span>
             </label>
             <select
               value={selectedState}
@@ -147,11 +144,11 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: 'var(--radius-md)',
-                border: '1.5px solid var(--border-color)',
-                background: '#FFFFFF',
+                border: '1px solid var(--border-color)',
+                background: 'var(--white)',
                 fontSize: '14px',
                 outline: 'none',
-                color: selectedState ? 'var(--primary)' : 'var(--text-muted)'
+                color: selectedState ? 'var(--navy)' : 'var(--text-muted)'
               }}
             >
               <option value="">-- Select Indian State / UT --</option>
@@ -172,12 +169,11 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
             </select>
           </div>
 
-          {/* City */}
           <div style={{ marginBottom: '14px' }}>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px', color: 'var(--navy)' }}>
               City
             </label>
-            <input 
+            <input
               type="text"
               list="google-city-suggestions"
               placeholder="e.g. Mumbai, Bengaluru, Pune"
@@ -187,9 +183,10 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: 'var(--radius-md)',
-                border: '1.5px solid var(--border-color)',
+                border: '1px solid var(--border-color)',
                 fontSize: '14px',
-                outline: 'none'
+                outline: 'none',
+                color: 'var(--navy)'
               }}
             />
             {citySuggestions.length > 0 && (
@@ -201,12 +198,11 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
             )}
           </div>
 
-          {/* Phone */}
           <div style={{ marginBottom: '22px' }}>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px', color: 'var(--navy)' }}>
               Phone Number
             </label>
-            <input 
+            <input
               type="tel"
               placeholder="e.g. +91 98765 43210"
               value={phone}
@@ -215,9 +211,10 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: 'var(--radius-md)',
-                border: '1.5px solid var(--border-color)',
+                border: '1px solid var(--border-color)',
                 fontSize: '14px',
-                outline: 'none'
+                outline: 'none',
+                color: 'var(--navy)'
               }}
             />
           </div>
@@ -230,7 +227,7 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
               width: '100%',
               padding: '12px',
               fontSize: '14px',
-              fontWeight: 700,
+              fontWeight: 600,
               opacity: !selectedState ? 0.6 : 1,
               cursor: !selectedState ? 'not-allowed' : 'pointer'
             }}
@@ -239,8 +236,8 @@ export default function GoogleAuthPromptModal({ isOpen, user, onSave, isLoading 
           </button>
         </form>
 
-        <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '12px', color: 'var(--rera-green)' }}>
-          <ShieldCheck size={14} />
+        <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '12px', color: 'var(--navy)' }}>
+          <ShieldCheck size={14} color="var(--brass)" />
           <span>100% RERA Verified Platform</span>
         </div>
       </div>

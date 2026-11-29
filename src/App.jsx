@@ -13,7 +13,6 @@ import CompareFloatingBar from './components/common/CompareFloatingBar';
 import QuickPreviewModal from './components/common/QuickPreviewModal';
 import AuthModal from './components/common/AuthModal';
 import FloatingChatbot from './components/chatbot/FloatingChatbot';
-import CustomCursor from './components/common/CustomCursor';
 import IntroAnimation from './components/common/IntroAnimation';
 
 // Pages
@@ -158,7 +157,6 @@ export default function App() {
               <QuickPreviewModal />
               <AuthModal />
               <FloatingChatbot />
-              <CustomCursor />
             </div>
             )}
           </ChatbotProvider>

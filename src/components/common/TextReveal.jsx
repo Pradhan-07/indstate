@@ -2,8 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 /**
- * TextReveal Component (MarketingLab-style)
- * Word-by-word bold staggered entrance animation
+ * TextReveal Component
+ * Subtle staggered entrance animation for headings without 3D tilt or bounce.
  */
 export default function TextReveal({
   text = '',
@@ -11,11 +11,11 @@ export default function TextReveal({
   style = {},
   tag = 'h2',
   delay = 0,
-  stagger = 0.05,
-  duration = 0.55,
+  stagger = 0.035,
+  duration = 0.45,
 }) {
   const words = text.split(' ');
-  const crevixEase = [0.16, 1, 0.3, 1];
+  const smoothEase = [0.22, 1, 0.36, 1];
 
   const containerVariants = {
     hidden: {},
@@ -30,16 +30,14 @@ export default function TextReveal({
   const wordVariants = {
     hidden: {
       opacity: 0,
-      y: 24,
-      rotateX: -10,
+      y: 12,
     },
     visible: {
       opacity: 1,
       y: 0,
-      rotateX: 0,
       transition: {
         duration,
-        ease: crevixEase,
+        ease: smoothEase,
       },
     },
   };
@@ -66,7 +64,7 @@ export default function TextReveal({
           style={{
             display: 'inline-block',
             overflow: 'hidden',
-            marginRight: '0.28em',
+            marginRight: '0.26em',
             lineHeight: 1.25,
           }}
         >

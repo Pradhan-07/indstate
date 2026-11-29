@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { 
-  Bot, BookOpen, HelpCircle, ThumbsUp, ThumbsDown, 
+  BookOpen, HelpCircle, ThumbsUp, ThumbsDown, 
   Plus, Edit3, Trash2, CheckCircle, Search, Filter, 
-  Phone, MessageSquare, ArrowUpRight, X, Sparkles, 
+  Phone, MessageSquare, ArrowUpRight, X, 
   Clock, AlertCircle, RefreshCw, Send, Check, Download, FileSpreadsheet
 } from 'lucide-react';
 import { useChatbot } from '../../context/ChatbotContext';
@@ -215,13 +215,13 @@ export default function ChatbotAdminPanel() {
   };
 
   return (
-    <div style={{ background: '#FFFFFF', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)', padding: '24px', boxShadow: 'var(--shadow-xs)' }}>
+    <div style={{ background: 'var(--white)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)', padding: '24px', boxShadow: 'var(--shadow-xs)' }}>
       {/* Toast Notification */}
       {actionSuccessMsg && (
         <div 
           style={{
-            background: 'var(--primary)',
-            color: '#FFFFFF',
+            background: 'var(--navy)',
+            color: 'var(--white)',
             padding: '12px 18px',
             borderRadius: '8px',
             fontSize: '13px',
@@ -233,7 +233,7 @@ export default function ChatbotAdminPanel() {
             boxShadow: 'var(--shadow-md)'
           }}
         >
-          <CheckCircle size={18} color="#A3CEBF" />
+          <CheckCircle size={18} color="var(--brass)" />
           <span>{actionSuccessMsg}</span>
         </div>
       )}
@@ -252,12 +252,12 @@ export default function ChatbotAdminPanel() {
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>
               KB Articles
             </span>
-            <BookOpen size={18} color="var(--primary)" />
+            <BookOpen size={18} color="var(--navy)" />
           </div>
-          <div style={{ fontSize: '26px', fontWeight: 800, color: 'var(--primary)', fontFamily: 'var(--font-display)' }}>
+          <div style={{ fontSize: '26px', fontWeight: 600, color: 'var(--navy)', fontFamily: 'var(--font-display)' }}>
             {knowledgeBase?.length || 0}
           </div>
-          <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
             Covering {KB_CATEGORIES.length} core property domains
           </span>
         </div>
@@ -267,17 +267,17 @@ export default function ChatbotAdminPanel() {
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>
               Satisfaction Rate
             </span>
-            <ThumbsUp size={18} color="var(--rera-green)" />
+            <ThumbsUp size={18} color="var(--navy)" />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-            <span style={{ fontSize: '26px', fontWeight: 800, color: 'var(--rera-green)', fontFamily: 'var(--font-display)' }}>
+            <span style={{ fontSize: '26px', fontWeight: 600, color: 'var(--navy)', fontFamily: 'var(--font-display)' }}>
               {satisfactionRate}%
             </span>
             <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-              ({feedbackLogs?.thumbsUp || 0} 👍 / {feedbackLogs?.thumbsDown || 0} 👎)
+              ({feedbackLogs?.thumbsUp || 0} helpful / {feedbackLogs?.thumbsDown || 0} needs review)
             </span>
           </div>
-          <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
             Across all conversational sessions
           </span>
         </div>
@@ -287,12 +287,12 @@ export default function ChatbotAdminPanel() {
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>
               Unanswered Queries
             </span>
-            <AlertCircle size={18} color={unansweredQueries?.length > 0 ? '#DC2626' : 'var(--text-muted)'} />
+            <AlertCircle size={18} color={unansweredQueries?.length > 0 ? 'var(--navy)' : 'var(--text-muted)'} />
           </div>
-          <div style={{ fontSize: '26px', fontWeight: 800, color: unansweredQueries?.length > 0 ? '#DC2626' : 'var(--primary)', fontFamily: 'var(--font-display)' }}>
+          <div style={{ fontSize: '26px', fontWeight: 600, color: unansweredQueries?.length > 0 ? 'var(--navy)' : 'var(--navy)', fontFamily: 'var(--font-display)' }}>
             {unansweredQueries?.length || 0}
           </div>
-          <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
             Fallback queries awaiting answers
           </span>
         </div>
@@ -302,12 +302,12 @@ export default function ChatbotAdminPanel() {
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>
               Captured Chat Leads
             </span>
-            <Bot size={18} color="#0284C7" />
+            <MessageSquare size={18} color="var(--navy)" />
           </div>
-          <div style={{ fontSize: '26px', fontWeight: 800, color: '#0284C7', fontFamily: 'var(--font-display)' }}>
+          <div style={{ fontSize: '26px', fontWeight: 600, color: 'var(--navy)', fontFamily: 'var(--font-display)' }}>
             {leads?.length || 0}
           </div>
-          <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
             Pre-qualified buyer & tenant leads
           </span>
         </div>
@@ -320,14 +320,14 @@ export default function ChatbotAdminPanel() {
           style={{
             padding: '10px 18px',
             fontSize: '13px',
-            fontWeight: 700,
+            fontWeight: 600,
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
             background: 'none',
             border: 'none',
-            borderBottom: activeSubTab === 'kb' ? '3px solid var(--primary)' : '3px solid transparent',
-            color: activeSubTab === 'kb' ? 'var(--primary)' : 'var(--text-muted)',
+            borderBottom: activeSubTab === 'kb' ? '2px solid var(--brass)' : '3px solid transparent',
+            color: activeSubTab === 'kb' ? 'var(--navy)' : 'var(--text-muted)',
             cursor: 'pointer'
           }}
         >
@@ -340,21 +340,21 @@ export default function ChatbotAdminPanel() {
           style={{
             padding: '10px 18px',
             fontSize: '13px',
-            fontWeight: 700,
+            fontWeight: 600,
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
             background: 'none',
             border: 'none',
-            borderBottom: activeSubTab === 'unanswered' ? '3px solid var(--saffron)' : '3px solid transparent',
-            color: activeSubTab === 'unanswered' ? 'var(--saffron)' : 'var(--text-muted)',
+            borderBottom: activeSubTab === 'unanswered' ? '2px solid var(--brass)' : '3px solid transparent',
+            color: activeSubTab === 'unanswered' ? 'var(--navy)' : 'var(--text-muted)',
             cursor: 'pointer'
           }}
         >
           <HelpCircle size={16} />
           <span>Unanswered Queries</span>
           {unansweredQueries?.length > 0 && (
-            <span style={{ background: '#DC2626', color: '#FFFFFF', padding: '1px 7px', borderRadius: '10px', fontSize: '11px' }}>
+            <span style={{ background: 'var(--navy)', color: 'var(--white)', padding: '1px 7px', borderRadius: '10px', fontSize: '11px' }}>
               {unansweredQueries.length}
             </span>
           )}
@@ -365,14 +365,14 @@ export default function ChatbotAdminPanel() {
           style={{
             padding: '10px 18px',
             fontSize: '13px',
-            fontWeight: 700,
+            fontWeight: 600,
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
             background: 'none',
             border: 'none',
-            borderBottom: activeSubTab === 'leads' ? '3px solid #0284C7' : '3px solid transparent',
-            color: activeSubTab === 'leads' ? '#0284C7' : 'var(--text-muted)',
+            borderBottom: activeSubTab === 'leads' ? '2px solid var(--brass)' : '3px solid transparent',
+            color: activeSubTab === 'leads' ? 'var(--navy)' : 'var(--text-muted)',
             cursor: 'pointer'
           }}
         >
@@ -385,14 +385,14 @@ export default function ChatbotAdminPanel() {
           style={{
             padding: '10px 18px',
             fontSize: '13px',
-            fontWeight: 700,
+            fontWeight: 600,
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
             background: 'none',
             border: 'none',
-            borderBottom: activeSubTab === 'feedback' ? '3px solid var(--rera-green)' : '3px solid transparent',
-            color: activeSubTab === 'feedback' ? 'var(--rera-green)' : 'var(--text-muted)',
+            borderBottom: activeSubTab === 'feedback' ? '2px solid var(--brass)' : '3px solid transparent',
+            color: activeSubTab === 'feedback' ? 'var(--navy)' : 'var(--text-muted)',
             cursor: 'pointer'
           }}
         >
@@ -434,8 +434,8 @@ export default function ChatbotAdminPanel() {
                   borderRadius: '8px',
                   border: '1px solid var(--border-color)',
                   fontSize: '13px',
-                  background: '#FFFFFF',
-                  color: 'var(--text-primary)',
+                  background: 'var(--white)',
+                  color: 'var(--text-main)',
                   outline: 'none',
                   cursor: 'pointer'
                 }}
@@ -455,17 +455,17 @@ export default function ChatbotAdminPanel() {
                   borderRadius: '8px',
                   border: '1px solid var(--border-color)',
                   fontSize: '13px',
-                  background: '#FFFFFF',
-                  color: 'var(--text-primary)',
+                  background: 'var(--white)',
+                  color: 'var(--text-main)',
                   outline: 'none',
                   cursor: 'pointer'
                 }}
               >
                 <option value="All">All Flags</option>
-                <option value="L">⚖️ (L) Legal</option>
-                <option value="T">📊 (T) Tax</option>
-                <option value="F">💰 (F) Finance</option>
-                <option value="P">🏢 (P) Platform</option>
+                <option value="L">(L) Legal</option>
+                <option value="T">(T) Tax</option>
+                <option value="F">(F) Finance</option>
+                <option value="P">(P) Platform</option>
                 <option value="none">No Flag</option>
               </select>
             </div>
@@ -481,8 +481,8 @@ export default function ChatbotAdminPanel() {
                   padding: '8px 14px',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color)',
-                  background: '#FFFFFF',
-                  color: 'var(--primary)',
+                  background: 'var(--white)',
+                  color: 'var(--navy)',
                   fontSize: '12px',
                   fontWeight: 600,
                   cursor: 'pointer'
@@ -502,8 +502,8 @@ export default function ChatbotAdminPanel() {
                   padding: '8px 14px',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color)',
-                  background: '#FFFFFF',
-                  color: 'var(--rera-green)',
+                  background: 'var(--white)',
+                  color: 'var(--navy)',
                   fontSize: '12px',
                   fontWeight: 600,
                   cursor: 'pointer'
@@ -543,7 +543,7 @@ export default function ChatbotAdminPanel() {
                 <p style={{ fontSize: '14px', fontWeight: 600 }}>No Q&A items matched your search criteria.</p>
                 <button 
                   onClick={() => { setKbSearchTerm(''); setKbCategoryFilter('All'); setKbFlagFilter('All'); setCurrentPage(1); }}
-                  style={{ marginTop: '10px', fontSize: '13px', color: 'var(--primary)', textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}
+                  style={{ marginTop: '10px', fontSize: '13px', color: 'var(--navy)', textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}
                 >
                   Clear filters
                 </button>
@@ -554,7 +554,7 @@ export default function ChatbotAdminPanel() {
                   key={item.id}
                   style={{
                     padding: '18px 20px',
-                    background: '#FAFAFA',
+                    background: 'var(--bg-tint-subtle)',
                     border: '1px solid var(--border-color)',
                     borderRadius: '10px',
                     display: 'flex',
@@ -567,18 +567,18 @@ export default function ChatbotAdminPanel() {
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
                         {item.num && (
-                          <span style={{ fontSize: '11px', fontWeight: 800, padding: '3px 7px', borderRadius: '4px', background: '#0F172A', color: '#FFFFFF' }}>
+                          <span style={{ fontSize: '11px', fontWeight: 600, padding: '3px 7px', borderRadius: '4px', background: 'var(--navy)', color: 'var(--white)' }}>
                             #{item.num}
                           </span>
                         )}
                         <span 
                           style={{
                             fontSize: '11px',
-                            fontWeight: 700,
+                            fontWeight: 600,
                             padding: '3px 8px',
                             borderRadius: '4px',
-                            background: 'var(--primary-light)',
-                            color: 'var(--primary)'
+                            background: 'var(--bg-tint)',
+                            color: 'var(--navy)'
                           }}
                         >
                           {item.category}
@@ -586,34 +586,34 @@ export default function ChatbotAdminPanel() {
                         
                         {/* Flags Badges */}
                         {item.flags && item.flags.includes('L') && (
-                          <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', background: '#FEE2E2', color: '#B91C1C' }} title="Legal (L) - Confirm with a lawyer">
-                            ⚖️ Legal (L)
+                          <span style={{ fontSize: '11px', fontWeight: 600, padding: '3px 8px', borderRadius: '4px', background: 'var(--bg-brass-tint)', color: 'var(--navy)' }} title="Legal (L) - Confirm with a lawyer">
+                            Legal (L)
                           </span>
                         )}
                         {item.flags && item.flags.includes('T') && (
-                          <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', background: '#FEF3C7', color: '#B45309' }} title="Tax (T) - Confirm with a CA">
-                            📊 Tax (T)
+                          <span style={{ fontSize: '11px', fontWeight: 600, padding: '3px 8px', borderRadius: '4px', background: 'var(--bg-tint)', color: 'var(--navy)' }} title="Tax (T) - Confirm with a CA">
+                            Tax (T)
                           </span>
                         )}
                         {item.flags && item.flags.includes('F') && (
-                          <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', background: '#DBEAFE', color: '#1D4ED8' }} title="Finance (F) - Confirm with bank">
-                            💰 Finance (F)
+                          <span style={{ fontSize: '11px', fontWeight: 600, padding: '3px 8px', borderRadius: '4px', background: 'var(--bg-brass-tint)', color: 'var(--navy)' }} title="Finance (F) - Confirm with bank">
+                            Finance (F)
                           </span>
                         )}
                         {item.flags && item.flags.includes('P') && (
-                          <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', background: '#DCFCE7', color: '#15803D' }} title="Platform (P) - INDSTATE verification">
-                            🏢 Platform (P)
+                          <span style={{ fontSize: '11px', fontWeight: 600, padding: '3px 8px', borderRadius: '4px', background: 'var(--bg-tint)', color: 'var(--navy)' }} title="Platform (P) - INDSTATE verification">
+                            Platform (P)
                           </span>
                         )}
 
                         <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>ID: {item.id}</span>
                       </div>
-                      <h4 style={{ fontSize: '15px', color: 'var(--primary)', fontWeight: 700, margin: '0 0 4px 0' }}>
-                        🇬🇧 {item.questionEn}
+                      <h4 style={{ fontSize: '15px', color: 'var(--navy)', fontWeight: 600, margin: '0 0 4px 0' }}>
+                        {item.questionEn}
                       </h4>
                       {item.questionHi && (
-                        <h5 style={{ fontSize: '13px', color: 'var(--saffron)', fontWeight: 600, margin: '0' }}>
-                          🇮🇳 {item.questionHi}
+                        <h5 style={{ fontSize: '13px', color: 'var(--navy)', fontWeight: 600, margin: '0' }}>
+                          {item.questionHi}
                         </h5>
                       )}
                     </div>
@@ -625,8 +625,8 @@ export default function ChatbotAdminPanel() {
                           padding: '6px 10px',
                           borderRadius: '6px',
                           border: '1px solid var(--border-color)',
-                          background: '#FFFFFF',
-                          color: 'var(--primary)',
+                          background: 'var(--white)',
+                          color: 'var(--navy)',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -644,9 +644,9 @@ export default function ChatbotAdminPanel() {
                         style={{
                           padding: '6px 10px',
                           borderRadius: '6px',
-                          border: '1px solid #FEE2E2',
-                          background: '#FEF2F2',
-                          color: '#DC2626',
+                          border: '1px solid var(--border-brass)',
+                          background: 'var(--bg-brass-tint)',
+                          color: 'var(--navy)',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -660,21 +660,21 @@ export default function ChatbotAdminPanel() {
                   </div>
 
                   {/* Answers Display */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px', background: '#FFFFFF', padding: '12px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px', background: 'var(--white)', padding: '12px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
                     <div>
-                      <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '4px' }}>
+                      <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '4px' }}>
                         ENGLISH ANSWER (RAG SYNTHESIS)
                       </div>
-                      <p style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
+                      <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }}>
                         {item.answerEn}
                       </p>
                     </div>
                     {item.answerHi && (
                       <div>
-                        <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '4px' }}>
+                        <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '4px' }}>
                           HINGLISH ANSWER (HINDI SCRIPT IN ENGLISH)
                         </div>
-                        <p style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
+                        <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }}>
                           {item.answerHi}
                         </p>
                       </div>
@@ -685,7 +685,7 @@ export default function ChatbotAdminPanel() {
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
                     <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>Keywords:</span>
                     {(item.keywords || []).slice(0, 7).map((kw, i) => (
-                      <span key={i} style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '12px', background: '#F1F5F9', color: 'var(--text-secondary)' }}>
+                      <span key={i} style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '12px', background: 'var(--bg-tint)', color: 'var(--text-muted)' }}>
                         #{kw}
                       </span>
                     ))}
@@ -710,8 +710,8 @@ export default function ChatbotAdminPanel() {
                   padding: '7px 14px',
                   borderRadius: '6px',
                   border: '1px solid var(--border-color)',
-                  background: currentPage === 1 ? '#F1F5F9' : '#FFFFFF',
-                  color: currentPage === 1 ? '#94A3B8' : 'var(--text-primary)',
+                  background: currentPage === 1 ? 'var(--bg-tint)' : 'var(--white)',
+                  color: currentPage === 1 ? 'var(--text-muted)' : 'var(--text-main)',
                   fontSize: '13px',
                   fontWeight: 600,
                   cursor: currentPage === 1 ? 'not-allowed' : 'pointer'
@@ -733,9 +733,9 @@ export default function ChatbotAdminPanel() {
                         style={{
                           padding: '7px 12px',
                           borderRadius: '6px',
-                          border: currentPage === page ? '1px solid var(--primary)' : '1px solid var(--border-color)',
-                          background: currentPage === page ? 'var(--primary)' : '#FFFFFF',
-                          color: currentPage === page ? '#FFFFFF' : 'var(--text-primary)',
+                          border: currentPage === page ? '1px solid var(--navy)' : '1px solid var(--border-color)',
+                          background: currentPage === page ? 'var(--navy)' : 'var(--white)',
+                          color: currentPage === page ? 'var(--white)' : 'var(--text-main)',
                           fontSize: '13px',
                           fontWeight: currentPage === page ? 700 : 500,
                           cursor: 'pointer'
@@ -754,8 +754,8 @@ export default function ChatbotAdminPanel() {
                   padding: '7px 14px',
                   borderRadius: '6px',
                   border: '1px solid var(--border-color)',
-                  background: currentPage === totalPages ? '#F1F5F9' : '#FFFFFF',
-                  color: currentPage === totalPages ? '#94A3B8' : 'var(--text-primary)',
+                  background: currentPage === totalPages ? 'var(--bg-tint)' : 'var(--white)',
+                  color: currentPage === totalPages ? 'var(--text-muted)' : 'var(--text-main)',
                   fontSize: '13px',
                   fontWeight: 600,
                   cursor: currentPage === totalPages ? 'not-allowed' : 'pointer'
@@ -773,7 +773,7 @@ export default function ChatbotAdminPanel() {
         <div>
           <div style={{ marginBottom: '18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <h3 style={{ fontSize: '16px', color: 'var(--primary)', fontWeight: 700, margin: 0 }}>
+              <h3 style={{ fontSize: '16px', color: 'var(--navy)', fontWeight: 600, margin: 0 }}>
                 Unanswered Queries & Fallback Escalations
               </h3>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -784,8 +784,8 @@ export default function ChatbotAdminPanel() {
 
           {(!unansweredQueries || unansweredQueries.length === 0) ? (
             <div style={{ textAlign: 'center', padding: '40px', background: 'var(--bg-page)', borderRadius: '12px' }}>
-              <CheckCircle size={36} color="var(--rera-green)" style={{ margin: '0 auto 12px auto' }} />
-              <h4 style={{ fontSize: '15px', color: 'var(--primary)' }}>All Queries Resolved!</h4>
+              <CheckCircle size={36} color="var(--navy)" style={{ margin: '0 auto 12px auto' }} />
+              <h4 style={{ fontSize: '15px', color: 'var(--navy)' }}>All Queries Resolved!</h4>
               <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                 No active fallback questions pending review. The AI is answering inquiries accurately.
               </p>
@@ -805,7 +805,7 @@ export default function ChatbotAdminPanel() {
                 <tbody>
                   {unansweredQueries.map((uq) => (
                     <tr key={uq.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
-                      <td style={{ padding: '12px', fontWeight: 600, color: 'var(--primary)', maxWidth: '320px' }}>
+                      <td style={{ padding: '12px', fontWeight: 600, color: 'var(--navy)', maxWidth: '320px' }}>
                         "{uq.query}"
                       </td>
                       <td style={{ padding: '12px' }}>
@@ -814,16 +814,16 @@ export default function ChatbotAdminPanel() {
                             padding: '3px 8px',
                             borderRadius: '4px',
                             fontSize: '11px',
-                            fontWeight: 700,
-                            background: uq.language === 'hinglish' ? '#FEF3C7' : '#E0F2FE',
-                            color: uq.language === 'hinglish' ? '#D97706' : '#0284C7'
+                            fontWeight: 600,
+                            background: uq.language === 'hinglish' ? 'var(--bg-brass-tint)' : 'var(--bg-tint)',
+                            color: uq.language === 'hinglish' ? 'var(--navy)' : 'var(--navy)'
                           }}
                         >
-                          {uq.language === 'hinglish' ? '🇮🇳 Hinglish' : '🌐 English'}
+                          {uq.language === 'hinglish' ? 'Hinglish' : 'English'}
                         </span>
                       </td>
-                      <td style={{ padding: '12px', fontWeight: 700 }}>
-                        <span style={{ background: '#F1F5F9', padding: '2px 8px', borderRadius: '12px', fontSize: '12px' }}>
+                      <td style={{ padding: '12px', fontWeight: 600 }}>
+                        <span style={{ background: 'var(--bg-tint)', padding: '2px 8px', borderRadius: '12px', fontSize: '12px' }}>
                           {uq.frequency || 1}x asked
                         </span>
                       </td>
@@ -850,7 +850,7 @@ export default function ChatbotAdminPanel() {
                               padding: '5px 8px',
                               borderRadius: '6px',
                               border: '1px solid var(--border-color)',
-                              background: '#FFFFFF',
+                              background: 'var(--white)',
                               color: 'var(--text-muted)',
                               cursor: 'pointer',
                               fontSize: '12px'
@@ -874,7 +874,7 @@ export default function ChatbotAdminPanel() {
       {activeSubTab === 'leads' && (
         <div>
           <div style={{ marginBottom: '18px' }}>
-            <h3 style={{ fontSize: '16px', color: 'var(--primary)', fontWeight: 700, margin: 0 }}>
+            <h3 style={{ fontSize: '16px', color: 'var(--navy)', fontWeight: 600, margin: 0 }}>
               AI Pre-Qualified Buyer & Tenant Leads
             </h3>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -884,8 +884,8 @@ export default function ChatbotAdminPanel() {
 
           {(!leads || leads.length === 0) ? (
             <div style={{ textAlign: 'center', padding: '40px', background: 'var(--bg-page)', borderRadius: '12px' }}>
-              <Bot size={36} color="var(--primary)" style={{ margin: '0 auto 12px auto', opacity: 0.5 }} />
-              <h4 style={{ fontSize: '15px', color: 'var(--primary)' }}>No Chat Leads Captured Yet</h4>
+              <MessageSquare size={36} color="var(--navy)" style={{ margin: '0 auto 12px auto', opacity: 0.5 }} />
+              <h4 style={{ fontSize: '15px', color: 'var(--navy)' }}>No Chat Leads Captured Yet</h4>
               <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                 When users interact with the floating chatbot and request a callback or site visit, their contact details will appear here.
               </p>
@@ -906,18 +906,18 @@ export default function ChatbotAdminPanel() {
                 <tbody>
                   {leads.map((lead) => (
                     <tr key={lead.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
-                      <td style={{ padding: '12px', fontWeight: 700, color: 'var(--primary)' }}>
+                      <td style={{ padding: '12px', fontWeight: 600, color: 'var(--navy)' }}>
                         {lead.name || 'Anonymous User'}
                       </td>
-                      <td style={{ padding: '12px', fontWeight: 600, color: 'var(--text-secondary)' }}>
+                      <td style={{ padding: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
                         +91 {lead.phone}
                       </td>
                       <td style={{ padding: '12px' }}>
                         <div><strong>{lead.city || 'Any City'}</strong></div>
-                        <span style={{ fontSize: '11px', color: 'var(--saffron)', fontWeight: 600 }}>{lead.budget || 'Flexible Budget'}</span>
+                        <span style={{ fontSize: '11px', color: 'var(--navy)', fontWeight: 600 }}>{lead.budget || 'Flexible Budget'}</span>
                       </td>
                       <td style={{ padding: '12px' }}>
-                        <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+                        <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                           {lead.intent || 'Property Site Visit / Advisory'}
                         </span>
                       </td>
@@ -941,8 +941,8 @@ export default function ChatbotAdminPanel() {
                             style={{
                               padding: '5px 10px',
                               borderRadius: '6px',
-                              background: '#25D366',
-                              color: '#FFFFFF',
+                              background: 'var(--navy)',
+                              color: 'var(--white)',
                               fontSize: '12px',
                               fontWeight: 600,
                               textDecoration: 'none',
@@ -968,7 +968,7 @@ export default function ChatbotAdminPanel() {
       {activeSubTab === 'feedback' && (
         <div>
           <div style={{ marginBottom: '22px' }}>
-            <h3 style={{ fontSize: '16px', color: 'var(--primary)', fontWeight: 700, margin: 0 }}>
+            <h3 style={{ fontSize: '16px', color: 'var(--navy)', fontWeight: 600, margin: 0 }}>
               User Feedback & Satisfaction Analytics
             </h3>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -979,7 +979,7 @@ export default function ChatbotAdminPanel() {
           {/* Visual Rating Bar */}
           <div style={{ background: 'var(--bg-page)', padding: '20px', borderRadius: '12px', border: '1px solid var(--border-color)', marginBottom: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)' }}>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--navy)' }}>
                 Helpfulness Sentiment Ratio: {satisfactionRate}% Positive
               </span>
               <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -987,28 +987,28 @@ export default function ChatbotAdminPanel() {
               </span>
             </div>
 
-            <div style={{ height: '10px', width: '100%', background: '#FEE2E2', borderRadius: '10px', overflow: 'hidden', display: 'flex' }}>
+            <div style={{ height: '10px', width: '100%', background: 'var(--bg-brass-tint)', borderRadius: '10px', overflow: 'hidden', display: 'flex' }}>
               <div 
                 style={{
                   width: `${satisfactionRate}%`,
-                  background: 'var(--rera-green)',
+                  background: 'var(--navy)',
                   transition: 'width 0.4s ease'
                 }}
               />
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '8px', fontSize: '12px' }}>
-              <span style={{ color: 'var(--rera-green)', fontWeight: 600 }}>
-                👍 {feedbackLogs?.thumbsUp || 0} Helpful Responses
+              <span style={{ color: 'var(--navy)', fontWeight: 600 }}>
+                {feedbackLogs?.thumbsUp || 0} Helpful Responses
               </span>
-              <span style={{ color: '#DC2626', fontWeight: 600 }}>
-                👎 {feedbackLogs?.thumbsDown || 0} Needs Improvement
+              <span style={{ color: 'var(--navy)', fontWeight: 600 }}>
+                {feedbackLogs?.thumbsDown || 0} Needs Improvement
               </span>
             </div>
           </div>
 
           {/* Feedback Log Records */}
-          <h4 style={{ fontSize: '14px', color: 'var(--primary)', marginBottom: '12px', fontWeight: 700 }}>
+          <h4 style={{ fontSize: '14px', color: 'var(--navy)', marginBottom: '12px', fontWeight: 600 }}>
             Recent Rated Interactions
           </h4>
 
@@ -1024,8 +1024,8 @@ export default function ChatbotAdminPanel() {
                   style={{
                     padding: '14px',
                     borderRadius: '8px',
-                    background: record.isHelpful ? '#F0FDF4' : '#FEF2F2',
-                    border: `1px solid ${record.isHelpful ? '#BBF7D0' : '#FECACA'}`,
+                    background: record.isHelpful ? 'var(--bg-tint-subtle)' : 'var(--bg-brass-tint)',
+                    border: `1px solid ${record.isHelpful ? 'var(--border-color)' : 'var(--border-brass)'}`,
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
@@ -1034,14 +1034,14 @@ export default function ChatbotAdminPanel() {
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                      <span style={{ fontSize: '14px' }}>{record.isHelpful ? '👍' : '👎'}</span>
-                      <strong style={{ fontSize: '13px', color: record.isHelpful ? '#166534' : '#991B1B' }}>
+                      <span style={{ fontSize: '14px' }}>{record.isHelpful ? 'Helpful' : 'Needs Review'}</span>
+                      <strong style={{ fontSize: '13px', color: record.isHelpful ? 'var(--navy)' : 'var(--navy)' }}>
                         {record.isHelpful ? 'Helpful Response' : 'Unhelpful / Missing Info'}
                       </strong>
                       <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>• {record.timestamp}</span>
                     </div>
                     {record.query && (
-                      <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+                      <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                         <strong>User asked:</strong> "{record.query}"
                       </div>
                     )}
@@ -1059,8 +1059,7 @@ export default function ChatbotAdminPanel() {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.65)',
-            backdropFilter: 'blur(3px)',
+            background: 'color-mix(in srgb, var(--navy) 65%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -1070,7 +1069,7 @@ export default function ChatbotAdminPanel() {
         >
           <div 
             style={{
-              background: '#FFFFFF',
+              background: 'var(--white)',
               borderRadius: '16px',
               maxWidth: '680px',
               width: '100%',
@@ -1082,7 +1081,7 @@ export default function ChatbotAdminPanel() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
               <div>
-                <h3 style={{ fontSize: '18px', color: 'var(--primary)', fontWeight: 700, margin: 0 }}>
+                <h3 style={{ fontSize: '18px', color: 'var(--navy)', fontWeight: 600, margin: 0 }}>
                   {editingItem ? 'Edit Knowledge Base Entry' : 'Add Knowledge Base Entry'}
                 </h3>
                 <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>
@@ -1100,7 +1099,7 @@ export default function ChatbotAdminPanel() {
             <form onSubmit={handleSaveModal} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {/* Category */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
                   Knowledge Category
                 </label>
                 <select
@@ -1112,7 +1111,7 @@ export default function ChatbotAdminPanel() {
                     borderRadius: '8px',
                     border: '1px solid var(--border-color)',
                     fontSize: '13px',
-                    background: '#FFFFFF',
+                    background: 'var(--white)',
                     outline: 'none'
                   }}
                 >
@@ -1124,15 +1123,15 @@ export default function ChatbotAdminPanel() {
 
               {/* Professional Advisory Flags */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
                   Professional Advisory Flags (Triggers bot disclaimer note)
                 </label>
                 <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                   {[
-                    { key: 'L', label: '⚖️ (L) Legal', color: '#B91C1C', bg: '#FEE2E2' },
-                    { key: 'T', label: '📊 (T) Tax', color: '#B45309', bg: '#FEF3C7' },
-                    { key: 'F', label: '💰 (F) Finance', color: '#1D4ED8', bg: '#DBEAFE' },
-                    { key: 'P', label: '🏢 (P) Platform', color: '#15803D', bg: '#DCFCE7' }
+                    { key: 'L', label: '(L) Legal', color: 'var(--navy)', bg: 'var(--bg-brass-tint)' },
+                    { key: 'T', label: '(T) Tax', color: 'var(--navy)', bg: 'var(--bg-tint)' },
+                    { key: 'F', label: '(F) Finance', color: 'var(--navy)', bg: 'var(--bg-brass-tint)' },
+                    { key: 'P', label: '(P) Platform', color: 'var(--navy)', bg: 'var(--bg-tint)' }
                   ].map(f => {
                     const isChecked = modalFormData.flags?.includes(f.key);
                     return (
@@ -1144,12 +1143,12 @@ export default function ChatbotAdminPanel() {
                           gap: '6px',
                           padding: '6px 12px',
                           borderRadius: '6px',
-                          background: isChecked ? f.bg : '#F8FAFC',
+                          background: isChecked ? f.bg : 'var(--bg-tint-subtle)',
                           border: isChecked ? `1px solid ${f.color}` : '1px solid var(--border-color)',
                           cursor: 'pointer',
                           fontSize: '12px',
                           fontWeight: isChecked ? 700 : 500,
-                          color: isChecked ? f.color : 'var(--text-secondary)'
+                          color: isChecked ? f.color : 'var(--text-muted)'
                         }}
                       >
                         <input 
@@ -1175,8 +1174,8 @@ export default function ChatbotAdminPanel() {
               {/* Dual Questions (English & Hinglish) */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                    🇬🇧 English Question Pattern
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
+                    English Question Pattern
                   </label>
                   <input 
                     type="text"
@@ -1196,8 +1195,8 @@ export default function ChatbotAdminPanel() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                    🇮🇳 Hinglish Question Pattern
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
+                    Hinglish Question Pattern
                   </label>
                   <input 
                     type="text"
@@ -1218,8 +1217,8 @@ export default function ChatbotAdminPanel() {
 
               {/* Dual Answers (English & Hinglish) */}
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                  🇬🇧 English Answer (Full details, steps, fees)
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
+                  English Answer (Full details, steps, fees)
                 </label>
                 <textarea 
                   rows={3}
@@ -1240,8 +1239,8 @@ export default function ChatbotAdminPanel() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                  🇮🇳 Hinglish Answer (Conversational Hindi in Roman script)
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
+                  Hinglish Answer (Conversational Hindi in Roman script)
                 </label>
                 <textarea 
                   rows={3}
@@ -1263,7 +1262,7 @@ export default function ChatbotAdminPanel() {
               {/* Keywords & Tags */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
                     Semantic Keywords (Comma separated)
                   </label>
                   <input 
@@ -1283,7 +1282,7 @@ export default function ChatbotAdminPanel() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
                     Tags (Comma separated)
                   </label>
                   <input 
@@ -1312,8 +1311,8 @@ export default function ChatbotAdminPanel() {
                     padding: '9px 16px',
                     borderRadius: '8px',
                     border: '1px solid var(--border-color)',
-                    background: '#FFFFFF',
-                    color: 'var(--text-secondary)',
+                    background: 'var(--white)',
+                    color: 'var(--text-muted)',
                     fontWeight: 600,
                     fontSize: '13px',
                     cursor: 'pointer'

@@ -9,8 +9,7 @@ export default function GallerySection({ images = [], title }) {
 
   return (
     <div style={{ marginBottom: '32px' }}>
-      {/* Main Image with Fullscreen Button */}
-      <div 
+      <div
         style={{
           position: 'relative',
           height: 'clamp(240px, 48vw, 480px)',
@@ -18,17 +17,18 @@ export default function GallerySection({ images = [], title }) {
           overflow: 'hidden',
           cursor: 'pointer',
           boxShadow: 'var(--shadow-md)',
-          background: 'var(--primary)'
+          border: '1px solid var(--border-color)',
+          background: 'var(--navy)'
         }}
         onClick={() => setLightboxOpen(true)}
       >
-        <img 
-          src={images[activeIdx]} 
-          alt={title} 
+        <img
+          src={images[activeIdx]}
+          alt={title}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
-        
-        <button 
+
+        <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
@@ -38,28 +38,26 @@ export default function GallerySection({ images = [], title }) {
             position: 'absolute',
             bottom: 'clamp(10px, 3vw, 20px)',
             right: 'clamp(10px, 3vw, 20px)',
-            background: 'rgba(15, 37, 68, 0.82)',
-            backdropFilter: 'blur(6px)',
-            WebkitBackdropFilter: 'blur(6px)',
-            color: '#FFFFFF',
+            background: 'var(--navy)',
+            color: 'var(--white)',
             padding: '8px 14px',
             borderRadius: 'var(--radius-md)',
-            fontSize: '12px',
-            fontWeight: 600,
+            fontSize: '12.5px',
+            fontWeight: 500,
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            border: '1px solid rgba(255, 255, 255, 0.2)'
+            border: '1px solid var(--brass)'
           }}
         >
-          <Maximize2 size={15} />
+          <Maximize2 size={14} color="var(--brass)" />
           <span>Photos ({images.length})</span>
         </button>
       </div>
 
       {/* Thumbnails Row */}
       {images.length > 1 && (
-        <div 
+        <div
           style={{
             display: 'flex',
             gap: '10px',
@@ -79,8 +77,8 @@ export default function GallerySection({ images = [], title }) {
                 height: 'clamp(50px, 10vw, 75px)',
                 borderRadius: 'var(--radius-md)',
                 overflow: 'hidden',
-                border: activeIdx === idx ? '2.5px solid var(--saffron)' : '1px solid var(--border-color)',
-                opacity: activeIdx === idx ? 1 : 0.7,
+                border: activeIdx === idx ? '2px solid var(--brass)' : '1px solid var(--border-color)',
+                opacity: activeIdx === idx ? 1 : 0.72,
                 transition: 'var(--transition)',
                 flexShrink: 0
               }}
@@ -93,84 +91,86 @@ export default function GallerySection({ images = [], title }) {
 
       {/* Lightbox Modal */}
       {lightboxOpen && (
-        <div 
-          className="modal-overlay" 
+        <div
+          className="modal-overlay"
           onClick={() => setLightboxOpen(false)}
-          style={{ background: 'rgba(7, 21, 41, 0.95)', zIndex: 2000 }}
+          style={{ background: 'color-mix(in srgb, var(--navy) 92%, transparent)', zIndex: 2000 }}
         >
-          <div 
+          <div
             style={{ position: 'relative', width: '90vw', maxWidth: '1100px', height: '80vh' }}
             onClick={e => e.stopPropagation()}
           >
-            <button 
+            <button
               onClick={() => setLightboxOpen(false)}
               style={{
                 position: 'absolute',
                 top: '-45px',
                 right: '0',
-                color: '#fff',
+                color: 'var(--white)',
                 fontSize: '14px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px'
               }}
             >
-              <X size={24} /> Close
+              <X size={22} /> Close
             </button>
 
-            <img 
-              src={images[activeIdx]} 
-              alt={title} 
+            <img
+              src={images[activeIdx]}
+              alt={title}
               style={{ width: '100%', height: '100%', objectFit: 'contain' }}
             />
 
-            <button 
+            <button
               onClick={() => setActiveIdx((activeIdx - 1 + images.length) % images.length)}
               style={{
                 position: 'absolute',
                 top: '50%',
-                left: '-20px',
+                left: '-16px',
                 transform: 'translateY(-50%)',
-                background: 'rgba(255, 255, 255, 0.2)',
-                color: '#fff',
-                borderRadius: '50%',
-                width: '44px',
-                height: '44px',
+                background: 'var(--navy)',
+                color: 'var(--white)',
+                border: '1px solid var(--brass)',
+                borderRadius: 'var(--radius-md)',
+                width: '42px',
+                height: '42px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
               }}
             >
-              <ChevronLeft size={24} />
+              <ChevronLeft size={22} />
             </button>
 
-            <button 
+            <button
               onClick={() => setActiveIdx((activeIdx + 1) % images.length)}
               style={{
                 position: 'absolute',
                 top: '50%',
-                right: '-20px',
+                right: '-16px',
                 transform: 'translateY(-50%)',
-                background: 'rgba(255, 255, 255, 0.2)',
-                color: '#fff',
-                borderRadius: '50%',
-                width: '44px',
-                height: '44px',
+                background: 'var(--navy)',
+                color: 'var(--white)',
+                border: '1px solid var(--brass)',
+                borderRadius: 'var(--radius-md)',
+                width: '42px',
+                height: '42px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
               }}
             >
-              <ChevronRight size={24} />
+              <ChevronRight size={22} />
             </button>
 
-            <div 
+            <div
               style={{
                 position: 'absolute',
-                bottom: '-40px',
+                bottom: '-38px',
                 left: '50%',
                 transform: 'translateX(-50%)',
-                color: '#fff',
+                color: 'var(--white)',
                 fontSize: '13px'
               }}
             >

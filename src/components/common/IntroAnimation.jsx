@@ -111,8 +111,8 @@ export default function IntroAnimation({ onExitStart, onComplete }) {
             <circle 
               cx="116" 
               cy="200" 
-              r="6.5" 
-              fill="#94A3B8" 
+              r="5.5" 
+              fill="var(--brass)" 
               className="intro-origin-dot" 
             />
 
@@ -120,10 +120,10 @@ export default function IntroAnimation({ onExitStart, onComplete }) {
             <path 
               d="M 116 200 C 175 190, 240 160, 400 48" 
               fill="none" 
-              stroke="#CBD5E1" 
-              strokeWidth="9.5" 
+              stroke="var(--brass)" 
+              strokeWidth="6.5" 
               strokeLinecap="round"
-              opacity="0.85"
+              opacity="0.72"
               className="intro-curve-path"
             />
 
@@ -131,31 +131,22 @@ export default function IntroAnimation({ onExitStart, onComplete }) {
             <circle 
               cx="400" 
               cy="48" 
-              r="7" 
-              fill="#94A3B8" 
+              r="6" 
+              fill="var(--brass)" 
               className="intro-endpoint-dot" 
-            />
-
-            {/* Micro subtle bloom halo at endpoint */}
-            <circle 
-              cx="400" 
-              cy="48" 
-              r="14" 
-              fill="#94A3B8" 
-              className="intro-endpoint-halo" 
             />
           </g>
 
-          {/* 2. Bold Dark Navy Wordmark (0.5s – 1.3s) */}
+          {/* 2. Deep Navy Serif Wordmark (0.5s – 1.3s) */}
           <g className="intro-wordmark-group">
             <text 
               x="250" 
               y="136" 
-              fontFamily="'Outfit', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
-              fontSize="65" 
-              fontWeight="900" 
-              fill="#1B3679" 
-              letterSpacing="-0.5" 
+              fontFamily="'Source Serif 4', Georgia, serif" 
+              fontSize="62" 
+              fontWeight="600" 
+              fill="var(--navy)" 
+              letterSpacing="0.5" 
               textAnchor="middle"
             >
               INDSTATE
@@ -167,11 +158,11 @@ export default function IntroAnimation({ onExitStart, onComplete }) {
             <text 
               x="250" 
               y="166" 
-              fontFamily="'Outfit', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
-              fontSize="11.5" 
-              fontWeight="800" 
-              fill="#1B3679" 
-              letterSpacing="4.5" 
+              fontFamily="'Public Sans', system-ui, sans-serif" 
+              fontSize="11" 
+              fontWeight="600" 
+              fill="var(--text-muted)" 
+              letterSpacing="2.2" 
               textAnchor="middle"
             >
               INDIA&apos;S TRUSTED PROPERTY MARKETPLACE

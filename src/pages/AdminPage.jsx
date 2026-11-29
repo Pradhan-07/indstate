@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   ShieldCheck, AlertTriangle, CheckCircle, Trash2, 
   ExternalLink, Search, BarChart3, Users, Building, 
-  MessageSquare, ArrowRight, Bot, Sparkles, BookOpen,
+  MessageSquare, ArrowRight, BookOpen,
   Phone, Bell
 } from 'lucide-react';
 import { useProperty } from '../context/PropertyContext';
@@ -39,8 +39,8 @@ export default function AdminPage() {
         {/* Admin Header */}
         <div 
           style={{
-            background: 'var(--primary)',
-            color: '#FFFFFF',
+            background: 'var(--navy)',
+            color: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
             padding: '30px',
             marginBottom: '32px',
@@ -53,10 +53,10 @@ export default function AdminPage() {
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <ShieldCheck size={24} color="#A3CEBF" />
-              <h1 style={{ fontSize: '26px', color: '#FFFFFF' }}>INDSTATE Admin & Moderation Panel</h1>
+              <ShieldCheck size={24} color="var(--brass)" />
+              <h1 style={{ fontSize: '26px', color: 'var(--white)' }}>INDSTATE Admin & Moderation Panel</h1>
             </div>
-            <p style={{ fontSize: '13px', color: '#CBD5E1', marginTop: '4px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--text-on-navy-muted)', marginTop: '4px' }}>
               Audit RERA credentials, manage listings, oversee buyer leads, and configure the AI RAG Knowledge Base.
             </p>
           </div>
@@ -77,21 +77,21 @@ export default function AdminPage() {
             marginBottom: '32px'
           }}
         >
-          <div style={{ background: '#FFFFFF', padding: '20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+          <div style={{ background: 'var(--white)', padding: '20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>TOTAL PROPERTIES</span>
-            <strong style={{ fontSize: '26px', color: 'var(--primary)', fontFamily: 'var(--font-display)' }}>{properties.length}</strong>
+            <strong style={{ fontSize: '26px', color: 'var(--navy)', fontFamily: 'var(--font-display)' }}>{properties.length}</strong>
           </div>
-          <div style={{ background: '#FFFFFF', padding: '20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+          <div style={{ background: 'var(--white)', padding: '20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>RERA AUDITED</span>
-            <strong style={{ fontSize: '26px', color: 'var(--rera-green)', fontFamily: 'var(--font-display)' }}>{reraVerifiedCount}</strong>
+            <strong style={{ fontSize: '26px', color: 'var(--navy)', fontFamily: 'var(--font-display)' }}>{reraVerifiedCount}</strong>
           </div>
-          <div style={{ background: '#FFFFFF', padding: '20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+          <div style={{ background: 'var(--white)', padding: '20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>SITE VISIT INQUIRIES</span>
-            <strong style={{ fontSize: '26px', color: 'var(--saffron)', fontFamily: 'var(--font-display)' }}>{inquiries.length}</strong>
+            <strong style={{ fontSize: '26px', color: 'var(--brass)', fontFamily: 'var(--font-display)' }}>{inquiries.length}</strong>
           </div>
-          <div style={{ background: '#FFFFFF', padding: '20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+          <div style={{ background: 'var(--white)', padding: '20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>CHATBOT KB ARTICLES</span>
-            <strong style={{ fontSize: '26px', color: '#0284C7', fontFamily: 'var(--font-display)' }}>{knowledgeBase?.length || 0}</strong>
+            <strong style={{ fontSize: '26px', color: 'var(--navy)', fontFamily: 'var(--font-display)' }}>{knowledgeBase?.length || 0}</strong>
           </div>
         </div>
 
@@ -106,8 +106,8 @@ export default function AdminPage() {
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              borderBottom: activeTab === 'listings' ? '3px solid var(--saffron)' : '3px solid transparent',
-              color: activeTab === 'listings' ? 'var(--primary)' : 'var(--text-muted)'
+              borderBottom: activeTab === 'listings' ? '2px solid var(--brass)' : '3px solid transparent',
+              color: activeTab === 'listings' ? 'var(--navy)' : 'var(--text-muted)'
             }}
           >
             Property Moderation ({properties.length})
@@ -121,8 +121,8 @@ export default function AdminPage() {
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              borderBottom: activeTab === 'leads' ? '3px solid var(--saffron)' : '3px solid transparent',
-              color: activeTab === 'leads' ? 'var(--primary)' : 'var(--text-muted)'
+              borderBottom: activeTab === 'leads' ? '2px solid var(--brass)' : '3px solid transparent',
+              color: activeTab === 'leads' ? 'var(--navy)' : 'var(--text-muted)'
             }}
           >
             Property Inquiries ({inquiries.length})
@@ -139,11 +139,11 @@ export default function AdminPage() {
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              borderBottom: activeTab === 'call-alerts' ? '3px solid var(--saffron)' : '3px solid transparent',
-              color: activeTab === 'call-alerts' ? 'var(--primary)' : 'var(--text-muted)'
+              borderBottom: activeTab === 'call-alerts' ? '2px solid var(--brass)' : '3px solid transparent',
+              color: activeTab === 'call-alerts' ? 'var(--navy)' : 'var(--text-muted)'
             }}
           >
-            <Bell size={16} color="var(--saffron)" />
+            <Bell size={16} color="var(--brass)" />
             <span>WhatsApp Call Alerts (+91 6207 211 360)</span>
           </button>
           <button
@@ -158,14 +158,14 @@ export default function AdminPage() {
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              borderBottom: activeTab === 'ai-chatbot' ? '3px solid var(--saffron)' : '3px solid transparent',
-              color: activeTab === 'ai-chatbot' ? 'var(--primary)' : 'var(--text-muted)'
+              borderBottom: activeTab === 'ai-chatbot' ? '2px solid var(--brass)' : '3px solid transparent',
+              color: activeTab === 'ai-chatbot' ? 'var(--navy)' : 'var(--text-muted)'
             }}
           >
-            <Bot size={16} />
+            <MessageSquare size={16} />
             <span>AI Chatbot & RAG Knowledge Base</span>
             {unansweredQueries?.length > 0 && (
-              <span style={{ background: '#DC2626', color: '#FFFFFF', padding: '1px 7px', borderRadius: '10px', fontSize: '11px' }}>
+              <span style={{ background: 'var(--navy)', color: 'var(--white)', padding: '1px 7px', borderRadius: '10px', fontSize: '11px' }}>
                 {unansweredQueries.length}
               </span>
             )}
@@ -176,7 +176,7 @@ export default function AdminPage() {
         {activeTab === 'listings' && (
           <div 
             style={{
-              background: '#FFFFFF',
+              background: 'var(--white)',
               borderRadius: 'var(--radius-lg)',
               border: '1px solid var(--border-color)',
               padding: '24px',
@@ -214,7 +214,7 @@ export default function AdminPage() {
                         <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                           <img src={p.images?.[0]} alt={p.title} style={{ width: '50px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
                           <div>
-                            <strong style={{ color: 'var(--primary)', display: 'block' }}>{p.title}</strong>
+                            <strong style={{ color: 'var(--navy)', display: 'block' }}>{p.title}</strong>
                             <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>ID: {p.id} • {p.propertyType}</span>
                           </div>
                         </div>
@@ -222,7 +222,7 @@ export default function AdminPage() {
                       <td style={{ padding: '12px' }}>
                         {p.locality}, {p.city} ({p.state})
                       </td>
-                      <td style={{ padding: '12px', fontWeight: 700, color: 'var(--primary)' }}>
+                      <td style={{ padding: '12px', fontWeight: 600, color: 'var(--navy)' }}>
                         {formatIndianPrice(p.price, p.purpose === 'Rent')}
                       </td>
                       <td style={{ padding: '12px' }}>
@@ -231,17 +231,17 @@ export default function AdminPage() {
                           onClick={() => toggleRera(p)}
                           style={{
                             padding: '4px 10px',
-                            borderRadius: 'var(--radius-full)',
+                            borderRadius: 'var(--radius-sm)',
                             fontSize: '11px',
-                            fontWeight: 700,
+                            fontWeight: 600,
                             border: 'none',
                             cursor: 'pointer',
-                            background: p.isReraVerified ? 'var(--rera-green-light)' : '#FEE2E2',
-                            color: p.isReraVerified ? 'var(--rera-green)' : '#DC2626'
+                            background: p.isReraVerified ? 'var(--bg-tint-subtle)' : 'var(--bg-brass-tint)',
+                            color: p.isReraVerified ? 'var(--navy)' : 'var(--navy)'
                           }}
                           title="Click to toggle RERA verification status"
                         >
-                          {p.isReraVerified ? '✓ Verified RERA' : '⚠ Unverified'}
+                          {p.isReraVerified ? '✓ Verified RERA' : 'Unverified'}
                         </button>
                       </td>
                       <td style={{ padding: '12px' }}>
@@ -255,7 +255,7 @@ export default function AdminPage() {
                                 deleteProperty(p.id);
                               }
                             }}
-                            style={{ color: '#EF4444', padding: '4px 8px' }}
+                            style={{ color: 'var(--navy)', padding: '4px 8px' }}
                             title="Delete"
                           >
                             <Trash2 size={15} />
@@ -274,14 +274,14 @@ export default function AdminPage() {
         {activeTab === 'leads' && (
           <div 
             style={{
-              background: '#FFFFFF',
+              background: 'var(--white)',
               borderRadius: 'var(--radius-lg)',
               border: '1px solid var(--border-color)',
               padding: '24px',
               boxShadow: 'var(--shadow-xs)'
             }}
           >
-            <h3 style={{ fontSize: '18px', color: 'var(--primary)', marginBottom: '16px' }}>
+            <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '16px' }}>
               Captured Inquiries & Conversational AI Leads
             </h3>
 
@@ -308,7 +308,7 @@ export default function AdminPage() {
                 >
                   <div>
                     <span className="badge badge-featured" style={{ fontSize: '10px' }}>{lead.status}</span>
-                    <h4 style={{ fontSize: '15px', color: 'var(--primary)', marginTop: '4px' }}>{lead.propertyTitle}</h4>
+                    <h4 style={{ fontSize: '15px', color: 'var(--navy)', marginTop: '4px' }}>{lead.propertyTitle}</h4>
                     <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                       Contact: <strong>{lead.clientName}</strong> ({lead.clientPhone})
                     </span>

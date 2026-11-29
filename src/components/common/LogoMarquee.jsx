@@ -7,7 +7,6 @@ const partners = [
     type: 'Premier Banking Partner',
     category: 'bank',
     icon: 'SBI',
-    color: '#002D72',
     logoSrc: '/logos/sbi.svg',
   },
   {
@@ -15,7 +14,6 @@ const partners = [
     type: 'Preferred Home Loans',
     category: 'bank',
     icon: 'HDFC',
-    color: '#004C8F',
     logoSrc: '/logos/hdfc.svg',
   },
   {
@@ -23,7 +21,6 @@ const partners = [
     type: 'Instant Digital Pre-Approval',
     category: 'bank',
     icon: 'ICICI',
-    color: '#9B1B20',
     logoSrc: '/logos/icici.png',
   },
   {
@@ -31,7 +28,6 @@ const partners = [
     type: 'National Financial Partner',
     category: 'bank',
     icon: 'AXIS',
-    color: '#97144D',
     logoSrc: '/logos/axis.svg',
   },
   {
@@ -39,7 +35,6 @@ const partners = [
     type: 'PSU Home Loan Facilitator',
     category: 'bank',
     icon: 'PNB',
-    color: '#A21D22',
     logoSrc: '/logos/pnb.svg',
   },
   {
@@ -47,7 +42,6 @@ const partners = [
     type: 'Fast Track Disbursement',
     category: 'bank',
     icon: 'KOTAK',
-    color: '#ED1C24',
     logoSrc: '/logos/kotak.svg',
   },
   {
@@ -55,7 +49,6 @@ const partners = [
     type: 'Nationwide Grade-A Developer',
     category: 'developer',
     icon: 'GODREJ',
-    color: '#00897B',
     logoSrc: '/logos/godrej.svg',
   },
   {
@@ -63,7 +56,6 @@ const partners = [
     type: 'Premier Luxury Landmarks',
     category: 'developer',
     icon: 'DLF',
-    color: '#0D47A1',
     logoSrc: '/logos/dlf.svg',
   },
   {
@@ -71,7 +63,6 @@ const partners = [
     type: 'South India Residential Leader',
     category: 'developer',
     icon: 'PRESTIGE',
-    color: '#C59B27',
     logoSrc: '/logos/prestige.svg',
   },
   {
@@ -79,7 +70,6 @@ const partners = [
     type: 'World-Class Residences',
     category: 'developer',
     icon: 'LODHA',
-    color: '#B45309',
     logoSrc: '/logos/lodha.svg',
   },
   {
@@ -87,7 +77,6 @@ const partners = [
     type: 'Trust & Engineering Excellence',
     category: 'developer',
     icon: 'TATA',
-    color: '#00539F',
     logoSrc: '/logos/tata.svg',
   },
   {
@@ -95,7 +84,6 @@ const partners = [
     type: 'German Quality Craftsmanship',
     category: 'developer',
     icon: 'SOBHA',
-    color: '#832729',
     logoSrc: '/logos/sobha.svg',
   },
   {
@@ -103,7 +91,6 @@ const partners = [
     type: 'Bespoke Commercial & Living',
     category: 'developer',
     icon: 'RAHEJA',
-    color: '#C41230',
     logoSrc: '/logos/raheja.svg',
   },
   {
@@ -111,7 +98,6 @@ const partners = [
     type: 'Urban Integrated Townships',
     category: 'developer',
     icon: 'BRIGADE',
-    color: '#1565C0',
     logoSrc: '/logos/brigade.svg',
   },
 ];
@@ -121,20 +107,14 @@ function PartnerLogo({ partner }) {
 
   if (!partner.logoSrc || imgFailed) {
     return (
-      <div
-        className="marquee-item-icon"
-        style={{ borderColor: partner.color, color: partner.color }}
-      >
+      <div className="marquee-item-icon">
         {partner.icon}
       </div>
     );
   }
 
   return (
-    <div
-      className="marquee-item-icon marquee-item-icon--logo"
-      style={{ borderColor: 'transparent', background: '#FFFFFF' }}
-    >
+    <div className="marquee-item-icon marquee-item-icon--logo">
       <img
         src={partner.logoSrc}
         alt={`${partner.name} logo`}
@@ -158,7 +138,7 @@ function PartnerCard({ partner, keyPrefix, index, ariaHidden }) {
       <div className="marquee-item-info">
         <span className="marquee-item-name">{partner.name}</span>
         <span className="marquee-item-type">
-          <CheckCircle2 size={11} className="text-rera" />
+          <CheckCircle2 size={12} color="var(--brass)" />
           {partner.type}
         </span>
       </div>
@@ -173,7 +153,7 @@ export default function LogoMarquee() {
       <div className="container">
         <div className="logo-marquee-header">
           <div className="logo-marquee-badge">
-            <ShieldCheck size={14} className="text-rera" />
+            <ShieldCheck size={14} color="var(--navy)" />
             <span>Trusted Ecosystem</span>
           </div>
           <p className="logo-marquee-title">

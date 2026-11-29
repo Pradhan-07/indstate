@@ -20,10 +20,6 @@ export default function BlogPage() {
     <div style={{ padding: '40px 0 80px 0', background: 'var(--bg-page)' }}>
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">
-            <BookOpen size={13} />
-            Knowledge & News
-          </span>
           <h1 className="section-title">Indian Real Estate News & Market Guides</h1>
           <p className="section-subtitle">
             Authoritative perspectives on RERA compliance, city infrastructure corridors, and Indian home loan trends.
@@ -33,7 +29,7 @@ export default function BlogPage() {
         {/* Category & Search Filter */}
         <div 
           style={{
-            background: '#FFFFFF',
+            background: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
             border: '1px solid var(--border-color)',
             padding: '16px 20px',
@@ -52,12 +48,12 @@ export default function BlogPage() {
                 onClick={() => setActiveCategory(cat)}
                 style={{
                   padding: '7px 16px',
-                  borderRadius: 'var(--radius-full)',
+                  borderRadius: 'var(--radius-sm)',
                   fontSize: '13px',
                   fontWeight: 600,
-                  border: activeCategory === cat ? '1.5px solid var(--saffron)' : '1px solid var(--border-color)',
-                  background: activeCategory === cat ? 'var(--saffron)' : 'var(--bg-page)',
-                  color: activeCategory === cat ? '#FFFFFF' : 'var(--text-main)',
+                  border: activeCategory === cat ? '1.5px solid var(--brass)' : '1px solid var(--border-color)',
+                  background: activeCategory === cat ? 'var(--navy)' : 'var(--bg-page)',
+                  color: activeCategory === cat ? 'var(--white)' : 'var(--text-main)',
                   transition: 'var(--transition)'
                 }}
               >
@@ -90,7 +86,7 @@ export default function BlogPage() {
             <article 
               key={post.id}
               style={{
-                background: '#FFFFFF',
+                background: 'var(--white)',
                 borderRadius: 'var(--radius-lg)',
                 overflow: 'hidden',
                 border: '1px solid var(--border-color)',
@@ -120,12 +116,12 @@ export default function BlogPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                   <span 
                     style={{
-                      background: 'var(--saffron-light)',
-                      color: 'var(--saffron)',
+                      background: 'var(--bg-brass-tint)',
+                      color: 'var(--navy)',
                       fontSize: '11px',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       padding: '3px 10px',
-                      borderRadius: 'var(--radius-full)'
+                      borderRadius: 'var(--radius-sm)'
                     }}
                   >
                     {post.category}
@@ -135,7 +131,7 @@ export default function BlogPage() {
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '18px', color: 'var(--primary)', marginBottom: '10px', lineHeight: 1.4 }}>
+                <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '10px', lineHeight: 1.4 }}>
                   <Link to={`/blog/${post.slug}`}>
                     {post.title}
                   </Link>
@@ -149,7 +145,7 @@ export default function BlogPage() {
                   <span style={{ fontSize: '12px', fontWeight: 600 }}>By {post.author}</span>
                   <Link 
                     to={`/blog/${post.slug}`} 
-                    style={{ fontSize: '13px', fontWeight: 700, color: 'var(--saffron)', display: 'flex', alignItems: 'center', gap: '4px' }}
+                    style={{ fontSize: '13px', fontWeight: 600, color: 'var(--navy)', display: 'flex', alignItems: 'center', gap: '4px' }}
                   >
                     Read Article <ArrowRight size={14} />
                   </Link>

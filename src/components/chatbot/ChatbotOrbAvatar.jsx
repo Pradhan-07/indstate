@@ -1,23 +1,18 @@
 import React from 'react';
 
 /**
- * 3D Glossy Robot Orb Chat Avatar Component
- * Accurately replicates the user's reference design:
- * - Spherical white/chrome pearlescent outer orb with ambient 3D shading
- * - Inset speech-bubble face screen with small tail at bottom-left (~8 o'clock)
- * - Deep dark glossy glass interior screen with smooth specular light streak
- * - Two glowing cyan-blue pill/capsule eyes with neon glow filter
- * - Soft ground drop shadow creating a floating depth effect
- * - Optional unread notification badge on the top-right
+ * Glossy Chrome Orb Chat Avatar Component
+ * Styled strictly in Deep Navy (--navy), Muted Brass (--brass), and White
+ * while preserving the glossy chrome 3D orb style.
  */
-export default function ChatbotOrbAvatar({ 
-  size = 58, 
+export default function ChatbotOrbAvatar({
+  size = 58,
   unreadCount = 0,
   className = '',
   style = {}
 }) {
   return (
-    <div 
+    <div
       className={`chatbot-orb-wrap ${className}`}
       style={{
         position: 'relative',
@@ -29,120 +24,108 @@ export default function ChatbotOrbAvatar({
         userSelect: 'none',
         ...style
       }}
-      aria-label="INDSTATE AI Assistant Avatar"
+      aria-label="INDSTATE Assistant Avatar"
     >
-      <svg 
-        viewBox="0 0 200 200" 
-        width={size} 
+      <svg
+        viewBox="0 0 200 200"
+        width={size}
         height={size}
-        style={{ 
-          width: '100%', 
-          height: '100%', 
+        style={{
+          width: '100%',
+          height: '100%',
           overflow: 'visible',
-          display: 'block' 
+          display: 'block'
         }}
       >
         <defs>
-          {/* Ground Soft Ambient Drop Shadow */}
+          {/* Ground Ambient Drop Shadow */}
           <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#0F1B3D" stopOpacity="0.45" />
-            <stop offset="60%" stopColor="#0F1B3D" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#0F1B3D" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--navy)" stopOpacity="0.35" />
+            <stop offset="60%" stopColor="var(--navy)" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="var(--navy)" stopOpacity="0" />
           </radialGradient>
 
-          {/* 3D Pearlescent Outer Chrome Orb Shading */}
+          {/* 3D Pearlescent Chrome Outer Orb Shading (White & Navy tints) */}
           <radialGradient id="outerOrbGrad" cx="38%" cy="32%" r="65%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="45%" stopColor="#EEF2F7" />
-            <stop offset="78%" stopColor="#D5DEE8" />
-            <stop offset="92%" stopColor="#BAC6D5" />
-            <stop offset="100%" stopColor="#98A7BA" />
+            <stop offset="0%" stopColor="var(--white)" />
+            <stop offset="45%" stopColor="color-mix(in srgb, var(--navy) 6%, var(--white))" />
+            <stop offset="78%" stopColor="color-mix(in srgb, var(--navy) 16%, var(--white))" />
+            <stop offset="92%" stopColor="color-mix(in srgb, var(--navy) 28%, var(--white))" />
+            <stop offset="100%" stopColor="color-mix(in srgb, var(--navy) 38%, var(--white))" />
           </radialGradient>
 
           {/* Outer Orb Specular Rim Highlight */}
           <linearGradient id="orbRimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#8A9BB2" stopOpacity="0.45" />
+            <stop offset="0%" stopColor="var(--white)" stopOpacity="0.95" />
+            <stop offset="50%" stopColor="var(--white)" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="var(--brass)" stopOpacity="0.55" />
           </linearGradient>
 
-          {/* Inset Screen Bezel Shadow (Gives deep inset recess) */}
+          {/* Inset Screen Bezel Shadow */}
           <radialGradient id="screenBezel" cx="48%" cy="46%" r="55%">
-            <stop offset="82%" stopColor="#1E293B" stopOpacity="0" />
-            <stop offset="95%" stopColor="#0F172A" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#020617" stopOpacity="1" />
+            <stop offset="82%" stopColor="var(--navy)" stopOpacity="0" />
+            <stop offset="95%" stopColor="var(--navy)" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="var(--navy)" stopOpacity="1" />
           </radialGradient>
 
-          {/* Dark Metallic/Glass Face Interior */}
+          {/* Deep Navy Glossy Face Interior */}
           <radialGradient id="screenInterior" cx="42%" cy="38%" r="62%">
-            <stop offset="0%" stopColor="#14213D" />
-            <stop offset="38%" stopColor="#0A1124" />
-            <stop offset="80%" stopColor="#050814" />
-            <stop offset="100%" stopColor="#02040A" />
+            <stop offset="0%" stopColor="color-mix(in srgb, var(--navy) 86%, var(--white))" />
+            <stop offset="55%" stopColor="var(--navy)" />
+            <stop offset="100%" stopColor="var(--navy)" />
           </radialGradient>
 
           {/* Curved Glass Specular Highlight Streak */}
           <linearGradient id="glassStreak" x1="15%" y1="5%" x2="85%" y2="95%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.45" />
-            <stop offset="30%" stopColor="#FFFFFF" stopOpacity="0.18" />
-            <stop offset="65%" stopColor="#38BDF8" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--white)" stopOpacity="0.4" />
+            <stop offset="35%" stopColor="var(--white)" stopOpacity="0.14" />
+            <stop offset="70%" stopColor="var(--brass)" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="var(--white)" stopOpacity="0" />
           </linearGradient>
 
-          {/* Vibrant Glowing Eyes Cyan Gradient */}
-          <linearGradient id="eyeCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#67E8F9" />
-            <stop offset="40%" stopColor="#38BDF8" />
-            <stop offset="100%" stopColor="#0284C7" />
+          {/* Muted Brass Capsule Eyes Gradient */}
+          <linearGradient id="eyeBrassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="color-mix(in srgb, var(--brass) 65%, var(--white))" />
+            <stop offset="55%" stopColor="var(--brass)" />
+            <stop offset="100%" stopColor="var(--brass)" />
           </linearGradient>
-
-          {/* Neon Glow Filter for Eyes */}
-          <filter id="neonEyeGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
-        {/* 1. Ground Ambient Floating Drop Shadow */}
-        <ellipse 
-          cx="100" 
-          cy="188" 
-          rx="68" 
-          ry="11" 
-          fill="url(#groundShadow)" 
+        {/* 1. Ground Ambient Drop Shadow */}
+        <ellipse
+          cx="100"
+          cy="188"
+          rx="68"
+          ry="11"
+          fill="url(#groundShadow)"
         />
 
-        {/* 2. Main 3D Spherical White/Chrome Orb Shell */}
-        <circle 
-          cx="100" 
-          cy="92" 
-          r="84" 
-          fill="url(#outerOrbGrad)" 
+        {/* 2. Main 3D Spherical Chrome Orb Shell */}
+        <circle
+          cx="100"
+          cy="92"
+          r="84"
+          fill="url(#outerOrbGrad)"
         />
-        <circle 
-          cx="100" 
-          cy="92" 
-          r="83.5" 
-          fill="none" 
-          stroke="url(#orbRimHighlight)" 
-          strokeWidth="1.5" 
+        <circle
+          cx="100"
+          cy="92"
+          r="83.5"
+          fill="none"
+          stroke="url(#orbRimHighlight)"
+          strokeWidth="1.75"
         />
 
         {/* 3. Subtle Orb Bottom Ambient Reflection */}
-        <path 
-          d="M 38 132 C 60 166, 140 166, 162 132 C 145 158, 55 158, 38 132 Z" 
-          fill="#FFFFFF" 
-          opacity="0.32" 
+        <path
+          d="M 38 132 C 60 166, 140 166, 162 132 C 145 158, 55 158, 38 132 Z"
+          fill="var(--white)"
+          opacity="0.3"
         />
 
-        {/* 4. Speech-Bubble Shaped Inset Dark Glass Screen */}
+        {/* 4. Speech-Bubble Shaped Inset Navy Glass Screen */}
         <g id="speech-screen-group">
-          {/* Main Speech Bubble Inset Screen */}
-          <path 
+          <path
             d="
               M 98 28
               C 142 28, 172 58, 172 94
@@ -158,8 +141,7 @@ export default function ChatbotOrbAvatar({
             fill="url(#screenInterior)"
           />
 
-          {/* Inset Screen Inner Bezel Shadow */}
-          <path 
+          <path
             d="
               M 98 28
               C 142 28, 172 58, 172 94
@@ -175,8 +157,8 @@ export default function ChatbotOrbAvatar({
             fill="url(#screenBezel)"
           />
 
-          {/* Crisp Silver/Chrome Lip Border around Screen */}
-          <path 
+          {/* Crisp Chrome Lip Border */}
+          <path
             d="
               M 98 28
               C 142 28, 172 58, 172 94
@@ -190,95 +172,90 @@ export default function ChatbotOrbAvatar({
               Z
             "
             fill="none"
-            stroke="#CBD5E1"
+            stroke="color-mix(in srgb, var(--navy) 24%, var(--white))"
             strokeWidth="2"
-            opacity="0.85"
+            opacity="0.9"
           />
 
-          {/* 5. Curved Glass Specular Highlight Streak across Upper-Right */}
-          <path 
+          {/* 5. Curved Glass Specular Highlight Streak */}
+          <path
             d="
-              M 48 48 
-              C 78 34, 134 36, 158 60 
-              C 166 70, 168 82, 164 94 
-              C 152 74, 115 56, 68 54 
+              M 48 48
+              C 78 34, 134 36, 158 60
+              C 166 70, 168 82, 164 94
+              C 152 74, 115 56, 68 54
               Z
             "
             fill="url(#glassStreak)"
             opacity="0.88"
           />
-          <ellipse 
-            cx="142" 
-            cy="60" 
-            rx="18" 
-            ry="9" 
-            transform="rotate(-28 142 60)" 
-            fill="#FFFFFF" 
-            opacity="0.28" 
+          <ellipse
+            cx="142"
+            cy="60"
+            rx="18"
+            ry="9"
+            transform="rotate(-28 142 60)"
+            fill="var(--white)"
+            opacity="0.25"
           />
 
-          {/* 6. Glowing Cyan Eyes (Two Rounded Vertical Pills / Stylized Quotes) */}
-          <g filter="url(#neonEyeGlow)">
-            {/* Left Eye: Tilted Rounded Pill */}
-            <rect 
-              x="62" 
-              y="66" 
-              width="19" 
-              height="38" 
-              rx="9.5" 
+          {/* 6. Muted Brass Eyes */}
+          <g>
+            <rect
+              x="62"
+              y="66"
+              width="19"
+              height="38"
+              rx="9.5"
               transform="rotate(16 71.5 85)"
-              fill="url(#eyeCyanGrad)"
+              fill="url(#eyeBrassGrad)"
             />
-            {/* Left Eye Core Specular Dot */}
-            <circle 
-              cx="70" 
-              cy="76" 
-              r="4" 
-              fill="#FFFFFF" 
-              opacity="0.75" 
+            <circle
+              cx="70"
+              cy="76"
+              r="3.5"
+              fill="var(--white)"
+              opacity="0.7"
             />
 
-            {/* Right Eye: Tilted Rounded Pill */}
-            <rect 
-              x="100" 
-              y="82" 
-              width="19" 
-              height="38" 
-              rx="9.5" 
+            <rect
+              x="100"
+              y="82"
+              width="19"
+              height="38"
+              rx="9.5"
               transform="rotate(16 109.5 101)"
-              fill="url(#eyeCyanGrad)"
+              fill="url(#eyeBrassGrad)"
             />
-            {/* Right Eye Core Specular Dot */}
-            <circle 
-              cx="108" 
-              cy="92" 
-              r="4" 
-              fill="#FFFFFF" 
-              opacity="0.75" 
+            <circle
+              cx="108"
+              cy="92"
+              r="3.5"
+              fill="var(--white)"
+              opacity="0.7"
             />
           </g>
         </g>
       </svg>
 
-      {/* Unread Message Counter Badge (Top-Right Dark Navy Circle with White Number) */}
       {unreadCount > 0 && (
-        <span 
+        <span
           style={{
             position: 'absolute',
             top: '-2px',
             right: '-2px',
-            background: '#0F1B3D',
-            color: '#FFFFFF',
+            background: 'var(--navy)',
+            color: 'var(--white)',
             fontSize: '11px',
-            fontWeight: 700,
+            fontWeight: 600,
             width: '22px',
             height: '22px',
             borderRadius: '50%',
-            border: '2px solid #FFFFFF',
+            border: '2px solid var(--brass)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 3px 8px rgba(15, 27, 61, 0.45)',
+            boxShadow: 'var(--shadow-sm)',
             zIndex: 10,
             lineHeight: 1
           }}

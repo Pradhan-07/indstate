@@ -53,7 +53,7 @@ export default function PropertyDetailPage() {
   if (isDetailLoading) {
     return (
       <div className="container" style={{ padding: '120px 0', textAlign: 'center' }}>
-        <div style={{ width: '48px', height: '48px', border: '3px solid var(--border-color)', borderTopColor: 'var(--saffron)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 16px auto' }} />
+        <div style={{ width: '48px', height: '48px', border: '3px solid var(--border-color)', borderTopColor: 'var(--brass)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 16px auto' }} />
         <p style={{ color: 'var(--text-muted)' }}>Loading verified property details...</p>
       </div>
     );
@@ -81,7 +81,7 @@ export default function PropertyDetailPage() {
       <div className="container">
         {/* Navigation Breadcrumb */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-muted)', marginBottom: '16px' }}>
-          <Link to="/properties" style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--saffron)' }}>
+          <Link to="/properties" style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--navy)', textDecoration: 'underline', textDecorationColor: 'var(--brass)', textUnderlineOffset: '3px' }}>
             <ArrowLeft size={14} /> Back to Search
           </Link>
           <span>/</span>
@@ -128,16 +128,16 @@ export default function PropertyDetailPage() {
             {/* RERA Legal Assurance Callout */}
             <div 
               style={{
-                background: 'var(--rera-green-light)',
-                border: '1.5px solid var(--rera-green-border)',
+                background: 'var(--bg-tint-subtle)',
+                border: '1px solid var(--border-brass)',
                 borderRadius: 'var(--radius-lg)',
                 padding: '20px',
                 marginTop: '20px'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                <ShieldCheck size={20} color="var(--rera-green)" />
-                <h4 style={{ fontSize: '15px', color: 'var(--rera-green)', fontWeight: 700 }}>
+                <ShieldCheck size={20} color="var(--brass)" />
+                <h4 style={{ fontSize: '15px', color: 'var(--navy)', fontWeight: 600 }}>
                   INDSTATE RERA Buyer Assurance
                 </h4>
               </div>
@@ -145,7 +145,7 @@ export default function PropertyDetailPage() {
                 Registration Number: <strong>{property.reraNumber}</strong>.<br />
                 Sanctioned layout and escrow status verified per Real Estate (Regulation and Development) Act, 2016.
               </p>
-              <Link to="/rera-disclaimer" style={{ fontSize: '12px', color: 'var(--rera-green)', fontWeight: 700, textDecoration: 'underline', marginTop: '6px', display: 'inline-block' }}>
+              <Link to="/rera-disclaimer" style={{ fontSize: '12px', color: 'var(--navy)', fontWeight: 600, textDecoration: 'underline', textDecorationColor: 'var(--brass)', textUnderlineOffset: '3px', marginTop: '6px', display: 'inline-block' }}>
                 View State RERA Guidelines →
               </Link>
             </div>
@@ -155,7 +155,7 @@ export default function PropertyDetailPage() {
         {/* Similar Properties Section */}
         {similar.length > 0 && (
           <div style={{ marginTop: '70px', paddingTop: '40px', borderTop: '1px solid var(--border-color)' }}>
-            <h3 style={{ fontSize: '24px', color: 'var(--primary)', marginBottom: '20px' }}>
+            <h3 style={{ fontSize: '24px', color: 'var(--navy)', marginBottom: '20px' }}>
               Similar Properties in {property.city} & Nearby
             </h3>
             <div 

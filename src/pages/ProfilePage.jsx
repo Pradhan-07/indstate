@@ -113,7 +113,7 @@ export default function ProfilePage() {
         {/* Profile Card Header */}
         <div 
           style={{
-            background: '#FFFFFF',
+            background: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
             border: '1px solid var(--border-color)',
             padding: 'clamp(20px, 4vw, 32px)',
@@ -135,36 +135,36 @@ export default function ProfilePage() {
                 height: '72px',
                 borderRadius: '50%',
                 objectFit: 'cover',
-                border: '3px solid var(--saffron)',
+                border: '3px solid var(--brass)',
                 boxShadow: 'var(--shadow-xs)'
               }}
             />
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--primary)' }}>
+                <h1 style={{ fontSize: '24px', fontWeight: 600, color: 'var(--navy)' }}>
                   {user?.name || 'INDSTATE Member'}
                 </h1>
                 <span 
                   style={{
-                    background: 'var(--saffron-light)',
-                    color: 'var(--saffron)',
+                    background: 'var(--bg-brass-tint)',
+                    color: 'var(--navy)',
                     fontSize: '12px',
-                    fontWeight: 700,
+                    fontWeight: 600,
                     padding: '3px 10px',
-                    borderRadius: 'var(--radius-full)',
-                    border: '1px solid var(--saffron-border)'
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--border-brass)'
                   }}
                 >
                   {user?.role || 'Buyer'} Account
                 </span>
                 <span 
                   style={{
-                    background: 'var(--rera-green-light)',
-                    color: 'var(--rera-green)',
+                    background: 'var(--bg-tint-subtle)',
+                    color: 'var(--navy)',
                     fontSize: '11px',
-                    fontWeight: 700,
+                    fontWeight: 600,
                     padding: '3px 8px',
-                    borderRadius: 'var(--radius-full)',
+                    borderRadius: 'var(--radius-sm)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px'
@@ -195,7 +195,7 @@ export default function ProfilePage() {
           {/* Card 1: Personal Information */}
           <div 
             style={{
-              background: '#FFFFFF',
+              background: 'var(--white)',
               borderRadius: 'var(--radius-lg)',
               border: '1px solid var(--border-color)',
               padding: '28px',
@@ -203,8 +203,8 @@ export default function ProfilePage() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-              <User size={20} color="var(--primary)" />
-              <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--primary)' }}>
+              <User size={20} color="var(--navy)" />
+              <h2 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--navy)' }}>
                 Personal Information
               </h2>
             </div>
@@ -216,10 +216,10 @@ export default function ProfilePage() {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '10px 12px',
-                  background: '#FEF2F2',
-                  border: '1px solid #FCA5A5',
+                  background: 'var(--bg-brass-tint)',
+                  border: '1px solid var(--border-brass)',
                   borderRadius: 'var(--radius-md)',
-                  color: '#DC2626',
+                  color: 'var(--navy)',
                   fontSize: '13px',
                   marginBottom: '16px'
                 }}
@@ -236,10 +236,10 @@ export default function ProfilePage() {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '10px 12px',
-                  background: 'var(--rera-green-light)',
-                  border: '1px solid var(--rera-green-border)',
+                  background: 'var(--bg-tint-subtle)',
+                  border: '1px solid var(--border-brass)',
                   borderRadius: 'var(--radius-md)',
-                  color: 'var(--rera-green)',
+                  color: 'var(--navy)',
                   fontSize: '13px',
                   marginBottom: '16px'
                 }}
@@ -252,7 +252,7 @@ export default function ProfilePage() {
             <form onSubmit={handleUpdateProfile}>
               {/* Full Name */}
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
                   Full Name *
                 </label>
                 <input 
@@ -274,10 +274,10 @@ export default function ProfilePage() {
               {/* Email (Read-Only) */}
               <div style={{ marginBottom: '16px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                  <label style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-main)' }}>
+                  <label style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)' }}>
                     Email Address
                   </label>
-                  <span style={{ fontSize: '11px', color: 'var(--rera-green)', fontWeight: 600 }}>
+                  <span style={{ fontSize: '11px', color: 'var(--navy)', fontWeight: 600 }}>
                     Verified via OTP
                   </span>
                 </div>
@@ -291,7 +291,7 @@ export default function ProfilePage() {
                     borderRadius: 'var(--radius-md)',
                     border: '1px solid var(--border-color)',
                     fontSize: '14px',
-                    background: 'var(--bg-alt)',
+                    background: 'var(--bg-tint-subtle)',
                     color: 'var(--text-muted)',
                     cursor: 'not-allowed'
                   }}
@@ -300,8 +300,8 @@ export default function ProfilePage() {
 
               {/* State * (Compulsory) */}
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
-                  State * <span style={{ color: '#DC2626' }}>(Compulsory)</span>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
+                  State * <span style={{ color: 'var(--navy)' }}>(Compulsory)</span>
                 </label>
                 <select
                   value={selectedState}
@@ -316,7 +316,7 @@ export default function ProfilePage() {
                     border: '1.5px solid var(--border-color)',
                     fontSize: '14px',
                     outline: 'none',
-                    background: '#FFFFFF'
+                    background: 'var(--white)'
                   }}
                 >
                   <option value="">Select State</option>
@@ -387,7 +387,7 @@ export default function ProfilePage() {
 
               {/* Role Selection */}
               <div style={{ marginBottom: '22px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
                   Primary Account Role
                 </label>
                 <select
@@ -403,7 +403,7 @@ export default function ProfilePage() {
                     border: '1.5px solid var(--border-color)',
                     fontSize: '14px',
                     outline: 'none',
-                    background: '#FFFFFF'
+                    background: 'var(--white)'
                   }}
                 >
                   <option value="Buyer">Buyer / Tenant</option>
@@ -417,7 +417,7 @@ export default function ProfilePage() {
                 type="submit"
                 disabled={isUpdatingProfile || !selectedState}
                 className="btn btn-primary"
-                style={{ width: '100%', padding: '12px', fontSize: '14px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                style={{ width: '100%', padding: '12px', fontSize: '14px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
               >
                 <Save size={16} />
                 <span>{isUpdatingProfile ? 'Saving...' : 'Save Profile Changes'}</span>
@@ -428,7 +428,7 @@ export default function ProfilePage() {
           {/* Card 2: Security & Password */}
           <div 
             style={{
-              background: '#FFFFFF',
+              background: 'var(--white)',
               borderRadius: 'var(--radius-lg)',
               border: '1px solid var(--border-color)',
               padding: '28px',
@@ -436,8 +436,8 @@ export default function ProfilePage() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-              <Lock size={20} color="var(--primary)" />
-              <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--primary)' }}>
+              <Lock size={20} color="var(--navy)" />
+              <h2 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--navy)' }}>
                 Security & Password
               </h2>
             </div>
@@ -449,10 +449,10 @@ export default function ProfilePage() {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '10px 12px',
-                  background: '#FEF2F2',
-                  border: '1px solid #FCA5A5',
+                  background: 'var(--bg-brass-tint)',
+                  border: '1px solid var(--border-brass)',
                   borderRadius: 'var(--radius-md)',
-                  color: '#DC2626',
+                  color: 'var(--navy)',
                   fontSize: '13px',
                   marginBottom: '16px'
                 }}
@@ -469,10 +469,10 @@ export default function ProfilePage() {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '10px 12px',
-                  background: 'var(--rera-green-light)',
-                  border: '1px solid var(--rera-green-border)',
+                  background: 'var(--bg-tint-subtle)',
+                  border: '1px solid var(--border-brass)',
                   borderRadius: 'var(--radius-md)',
-                  color: 'var(--rera-green)',
+                  color: 'var(--navy)',
                   fontSize: '13px',
                   marginBottom: '16px'
                 }}
@@ -484,7 +484,7 @@ export default function ProfilePage() {
 
             <form onSubmit={handleChangePassword}>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
                   New Password
                 </label>
                 <div style={{ position: 'relative' }}>
@@ -525,7 +525,7 @@ export default function ProfilePage() {
               </div>
 
               <div style={{ marginBottom: '22px' }}>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
                   Confirm New Password
                 </label>
                 <div style={{ position: 'relative' }}>
@@ -568,15 +568,15 @@ export default function ProfilePage() {
                 type="submit"
                 disabled={isUpdatingPassword || !newPassword}
                 className="btn btn-outline"
-                style={{ width: '100%', padding: '12px', fontSize: '14px', fontWeight: 700 }}
+                style={{ width: '100%', padding: '12px', fontSize: '14px', fontWeight: 600 }}
               >
                 {isUpdatingPassword ? 'Updating...' : 'Update Password'}
               </button>
             </form>
 
-            <div style={{ marginTop: '28px', padding: '16px', background: 'var(--bg-alt)', borderRadius: 'var(--radius-md)', fontSize: '12px', color: 'var(--text-body)', lineHeight: 1.5 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: 'var(--primary)', marginBottom: '4px' }}>
-                <ShieldCheck size={16} color="var(--rera-green)" />
+            <div style={{ marginTop: '28px', padding: '16px', background: 'var(--bg-tint-subtle)', borderRadius: 'var(--radius-md)', fontSize: '12px', color: 'var(--text-body)', lineHeight: 1.5 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, color: 'var(--navy)', marginBottom: '4px' }}>
+                <ShieldCheck size={16} color="var(--navy)" />
                 <span>Supabase Row Level Security (RLS)</span>
               </div>
               Your profile is strictly protected with cryptographic user tokens. Only you have permission to view or modify your personal data.

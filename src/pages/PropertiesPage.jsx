@@ -108,7 +108,7 @@ export default function PropertiesPage() {
           <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '4px' }}>
             Home / Properties {filters.state ? `/ ${filters.state}` : ''} {filters.city ? `/ ${filters.city}` : ''}
           </div>
-          <h1 style={{ fontSize: '30px', color: 'var(--primary)' }}>
+          <h1 style={{ fontSize: '30px', color: 'var(--navy)' }}>
             {filters.city 
               ? `Properties for Sale & Rent in ${filters.city}, ${filters.state}`
               : filters.state 
@@ -159,7 +159,7 @@ export default function PropertiesPage() {
                   <div 
                     key={sk} 
                     style={{
-                      background: '#FFFFFF',
+                      background: 'var(--white)',
                       borderRadius: 'var(--radius-lg)',
                       border: '1px solid var(--border-color)',
                       overflow: 'hidden',
@@ -168,11 +168,11 @@ export default function PropertiesPage() {
                       flexDirection: 'column'
                     }}
                   >
-                    <div style={{ height: '200px', background: '#F1F5F9', animation: 'pulse 1.5s infinite ease-in-out' }} />
+                    <div style={{ height: '200px', background: 'var(--bg-tint)', animation: 'pulse 1.5s infinite ease-in-out' }} />
                     <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '12px', flexGrow: 1 }}>
-                      <div style={{ height: '22px', width: '50%', background: '#F1F5F9', borderRadius: '4px' }} />
-                      <div style={{ height: '18px', width: '85%', background: '#F1F5F9', borderRadius: '4px' }} />
-                      <div style={{ height: '14px', width: '65%', background: '#F1F5F9', borderRadius: '4px', marginTop: 'auto' }} />
+                      <div style={{ height: '22px', width: '50%', background: 'var(--bg-tint)', borderRadius: '4px' }} />
+                      <div style={{ height: '18px', width: '85%', background: 'var(--bg-tint)', borderRadius: '4px' }} />
+                      <div style={{ height: '14px', width: '65%', background: 'var(--bg-tint)', borderRadius: '4px', marginTop: 'auto' }} />
                     </div>
                   </div>
                 ))}
@@ -180,15 +180,15 @@ export default function PropertiesPage() {
             ) : filteredProperties.length === 0 ? (
               <div 
                 style={{
-                  background: '#FFFFFF',
+                  background: 'var(--white)',
                   borderRadius: 'var(--radius-lg)',
                   border: '1px solid var(--border-color)',
                   padding: '60px 20px',
                   textAlign: 'center'
                 }}
               >
-                <ShieldAlert size={48} color="var(--saffron)" style={{ margin: '0 auto 16px auto' }} />
-                <h3 style={{ fontSize: '22px', color: 'var(--primary)', marginBottom: '8px' }}>
+                <ShieldAlert size={48} color="var(--brass)" style={{ margin: '0 auto 16px auto' }} />
+                <h3 style={{ fontSize: '22px', color: 'var(--navy)', marginBottom: '8px' }}>
                   No Properties Match Your Specific Filter Criteria
                 </h3>
                 <p style={{ fontSize: '14px', color: 'var(--text-muted)', maxWidth: '480px', margin: '0 auto 20px auto' }}>

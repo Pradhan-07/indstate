@@ -1,17 +1,8 @@
 import React, { useRef, useEffect } from 'react';
 
-/**
- * 6-Digit OTP Input Component
- * Features:
- * - Auto-focus between fields
- * - Full clipboard paste support
- * - Backspace / arrow navigation
- * - Enter key to submit
- * - Accessible and mobile responsive
- */
-export default function OtpInput({ 
-  value = ['', '', '', '', '', ''], 
-  onChange, 
+export default function OtpInput({
+  value = ['', '', '', '', '', ''],
+  onChange,
   onComplete,
   disabled = false,
   autoFocus = true
@@ -28,24 +19,20 @@ export default function OtpInput({
     const val = e.target.value;
     if (disabled) return;
 
-    // If pasted or multi-char
     if (val.length > 1) {
       handlePastedContent(val, index);
       return;
     }
 
-    // Only allow single numeric digit
     const cleaned = val.replace(/\D/g, '');
     const newOtp = [...value];
     newOtp[index] = cleaned;
     onChange(newOtp);
 
-    // Auto-advance to next input if digit entered
     if (cleaned && index < 5) {
       inputRefs.current[index + 1]?.focus();
     }
 
-    // Check if fully filled
     if (newOtp.every(d => d !== '') && onComplete) {
       onComplete(newOtp.join(''));
     }
@@ -103,7 +90,7 @@ export default function OtpInput({
   };
 
   return (
-    <div 
+    <div
       className="otp-inputs-row"
       style={{
         display: 'flex',
@@ -119,7 +106,7 @@ export default function OtpInput({
           type="text"
           inputMode="numeric"
           pattern="[0-9]*"
-          maxLength={6} // Allow paste into single input
+          maxLength={6}
           value={value[index] || ''}
           onChange={(e) => handleChange(e, index)}
           onKeyDown={(e) => handleKeyDown(e, index)}
@@ -132,20 +119,20 @@ export default function OtpInput({
             height: 'clamp(46px, 12vw, 56px)',
             textAlign: 'center',
             fontSize: 'clamp(18px, 4vw, 24px)',
-            fontWeight: '700',
+            fontWeight: '600',
             fontFamily: 'var(--font-body)',
-            color: 'var(--primary)',
-            background: value[index] ? '#FFFFFF' : 'var(--bg-alt)',
-            border: value[index] ? '2px solid var(--saffron)' : '1.5px solid var(--border-color)',
+            color: 'var(--navy)',
+            background: value[index] ? 'var(--white)' : 'var(--bg-tint-subtle)',
+            border: value[index] ? '1.5px solid var(--brass)' : '1px solid var(--border-color)',
             borderRadius: 'var(--radius-md)',
-            boxShadow: value[index] ? '0 0 0 3px rgba(181, 100, 43, 0.12)' : 'none',
+            boxShadow: value[index] ? '0 0 0 2px color-mix(in srgb, var(--brass) 16%, transparent)' : 'none',
             outline: 'none',
             transition: 'all 0.18s ease-in-out'
           }}
           onFocus={(e) => {
             e.target.select();
-            e.target.style.borderColor = 'var(--saffron)';
-            e.target.style.boxShadow = '0 0 0 3px rgba(181, 100, 43, 0.15)';
+            e.target.style.borderColor = 'var(--brass)';
+            e.target.style.boxShadow = '0 0 0 2px color-mix(in srgb, var(--brass) 20%, transparent)';
           }}
           onBlur={(e) => {
             if (!value[index]) {

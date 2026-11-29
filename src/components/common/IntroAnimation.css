@@ -1,14 +1,9 @@
 /* ==========================================================================
    INDSTATE Official 3-Second Animated Intro Screen Styles
-   - Coordinated 3.0-second total animation timeline
-   - Precision SVG path drawing and circular endpoint reveal (0.0s – 0.5s)
-   - Crisp, stable dark navy typography with upward reveal (0.5s – 1.3s)
-   - Tagline reveal with gentle letter spacing (1.3s – 2.0s)
-   - Brand hold (2.0s – 2.5s)
-   - Smooth GPU-accelerated fade out (2.5s – 3.0s) to reveal homepage
+   - Clean white background with navy typography and muted brass arc
+   - Smooth easing without bounce/overshoot
    ========================================================================== */
 
-/* Full-viewport overlay container */
 .indstate-intro-overlay {
   position: fixed;
   top: 0;
@@ -19,8 +14,7 @@
   height: 100vh;
   height: 100dvh;
   z-index: 9999999;
-  background-color: #FFFFFF;
-  background: radial-gradient(circle at 50% 48%, #FFFFFF 0%, #FAFAFC 60%, #F1F5F9 100%);
+  background-color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -28,19 +22,15 @@
   user-select: none;
   pointer-events: auto;
   opacity: 1;
-  transform: scale(1);
-  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: opacity, transform;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
 }
 
-/* 2.5s - 3.0s: Fade out transition */
 .indstate-intro-overlay.is-exiting {
   opacity: 0;
-  transform: scale(1.018);
   pointer-events: none;
 }
 
-/* Centered container */
 .indstate-intro-container {
   display: flex;
   flex-direction: column;
@@ -53,56 +43,43 @@
   box-sizing: border-box;
 }
 
-/* SVG Logo - Responsive, keeping exact 520x260 aspect ratio */
 .indstate-intro-svg {
   width: 100%;
   max-width: 520px;
   height: auto;
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 2px 8px rgba(15, 27, 61, 0.04));
 }
 
-/* --------------------------------------------------------------------------
-   Phase 1: 0.0s – 0.5s: Upward Trending Line & Endpoint Dot
-   -------------------------------------------------------------------------- */
-
-/* Origin Dot at cx=116 cy=200 */
 .intro-origin-dot {
   opacity: 0;
   transform-origin: 116px 200px;
-  animation: introDotScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+  animation: introDotScaleIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
   will-change: opacity, transform;
 }
 
-/* Smooth Curved Upward Path Drawing */
 .intro-curve-path {
   stroke-dasharray: 335;
   stroke-dashoffset: 335;
-  animation: introDrawCurve 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.0s forwards;
+  animation: introDrawCurve 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.0s forwards;
   will-change: stroke-dashoffset;
 }
 
-/* Endpoint Dot at cx=400 cy=48 */
 .intro-endpoint-dot {
   opacity: 0;
   transform-origin: 400px 48px;
-  animation: introEndpointBloom 0.18s cubic-bezier(0.34, 1.45, 0.64, 1) 0.38s forwards;
+  animation: introEndpointSettle 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
   will-change: opacity, transform;
 }
 
-/* Subtle micro-glow ping as endpoint settles */
 .intro-endpoint-halo {
-  opacity: 0;
-  transform-origin: 400px 48px;
-  animation: introEndpointHalo 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards;
-  will-change: opacity, transform;
+  display: none;
 }
 
 @keyframes introDotScaleIn {
   0% {
     opacity: 0;
-    transform: scale(0);
+    transform: scale(0.4);
   }
   100% {
     opacity: 1;
@@ -119,14 +96,10 @@
   }
 }
 
-@keyframes introEndpointBloom {
+@keyframes introEndpointSettle {
   0% {
     opacity: 0;
-    transform: scale(0);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.25);
+    transform: scale(0.4);
   }
   100% {
     opacity: 1;
@@ -134,33 +107,19 @@
   }
 }
 
-@keyframes introEndpointHalo {
-  0% {
-    opacity: 0.55;
-    transform: scale(0.6);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.4);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Phase 2: 0.5s – 1.3s: INDSTATE Wordmark Reveal
-   -------------------------------------------------------------------------- */
 .intro-wordmark-group {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(10px);
   transform-box: fill-box;
   transform-origin: center;
-  animation: introWordmarkReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  animation: introWordmarkReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
   will-change: opacity, transform;
 }
 
 @keyframes introWordmarkReveal {
   0% {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
@@ -168,82 +127,65 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   Phase 3: 1.3s – 2.0s: Tagline Reveal with Letter-Spacing Transition
-   -------------------------------------------------------------------------- */
 .intro-tagline-group {
   opacity: 0;
-  letter-spacing: 2px;
-  transform: translateY(5px);
+  letter-spacing: 1.5px;
+  transform: translateY(4px);
   transform-box: fill-box;
   transform-origin: center;
-  animation: introTaglineReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.3s forwards;
+  animation: introTaglineReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
   will-change: opacity, letter-spacing, transform;
 }
 
 @keyframes introTaglineReveal {
   0% {
     opacity: 0;
-    letter-spacing: 2.2px;
-    transform: translateY(5px);
+    letter-spacing: 1.5px;
+    transform: translateY(4px);
   }
   100% {
     opacity: 1;
-    letter-spacing: 4.5px;
+    letter-spacing: 2.2px;
     transform: translateY(0);
   }
 }
 
-/* --------------------------------------------------------------------------
-   Optional Subtle Skip Action (for fast developer testing)
-   -------------------------------------------------------------------------- */
 .indstate-intro-skip-btn {
   position: absolute;
   top: 24px;
   right: 28px;
-  background: transparent;
-  border: 1px solid rgba(15, 27, 61, 0.12);
-  border-radius: 20px;
-  padding: 5px 12px;
-  font-family: 'Inter', -apple-system, sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: #64748B;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
   cursor: pointer;
-  opacity: 0.65;
-  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
   z-index: 10;
 }
 
 .indstate-intro-skip-btn:hover {
-  opacity: 1;
-  color: #1B3679;
-  border-color: #1B3679;
-  background: rgba(27, 54, 121, 0.04);
+  color: var(--navy);
+  border-color: var(--brass);
 }
 
-/* --------------------------------------------------------------------------
-   Responsive Adjustments
-   -------------------------------------------------------------------------- */
 @media (max-width: 640px) {
   .indstate-intro-container {
     max-width: 90vw;
     padding: 0 16px;
   }
-  
+
   .indstate-intro-skip-btn {
     top: 16px;
     right: 18px;
-    padding: 4px 10px;
-    font-size: 10px;
+    padding: 5px 10px;
+    font-size: 11px;
   }
 }
 
-/* --------------------------------------------------------------------------
-   Accessibility: prefers-reduced-motion
-   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .intro-curve-path {
     stroke-dasharray: none;
@@ -253,16 +195,15 @@
 
   .intro-origin-dot,
   .intro-endpoint-dot,
-  .intro-endpoint-halo,
   .intro-wordmark-group,
   .intro-tagline-group {
     opacity: 1;
     transform: none;
-    letter-spacing: 4.5px;
+    letter-spacing: 2.2px;
     animation: none;
   }
 
   .indstate-intro-overlay {
-    transition: opacity 0.3s ease;
+    transition: opacity 0.25s ease;
   }
 }

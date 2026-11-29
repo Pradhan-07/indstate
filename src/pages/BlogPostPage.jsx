@@ -17,14 +17,14 @@ export default function BlogPostPage() {
       <div className="container" style={{ maxWidth: '820px' }}>
         <Link 
           to="/blog" 
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--saffron)', fontSize: '13px', fontWeight: 600, marginBottom: '20px' }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--navy)', fontSize: '13px', fontWeight: 600, marginBottom: '20px' }}
         >
           <ArrowLeft size={15} /> Back to All Articles
         </Link>
 
         <article 
           style={{
-            background: '#FFFFFF',
+            background: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
             border: '1px solid var(--border-color)',
             overflow: 'hidden',
@@ -41,12 +41,12 @@ export default function BlogPostPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center', marginBottom: '16px', fontSize: '13px', color: 'var(--text-muted)' }}>
               <span 
                 style={{
-                  background: 'var(--saffron-light)',
-                  color: 'var(--saffron)',
+                  background: 'var(--bg-brass-tint)',
+                  color: 'var(--navy)',
                   fontSize: '11px',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   padding: '4px 12px',
-                  borderRadius: 'var(--radius-full)'
+                  borderRadius: 'var(--radius-sm)'
                 }}
               >
                 {post.category}
@@ -60,7 +60,7 @@ export default function BlogPostPage() {
               <span>• {post.readTime}</span>
             </div>
 
-            <h1 style={{ fontSize: '32px', color: 'var(--primary)', marginBottom: '20px', lineHeight: 1.3 }}>
+            <h1 style={{ fontSize: '32px', color: 'var(--navy)', marginBottom: '20px', lineHeight: 1.3 }}>
               {post.title}
             </h1>
 
@@ -82,7 +82,7 @@ export default function BlogPostPage() {
                 <span 
                   key={t}
                   style={{
-                    background: 'var(--bg-alt)',
+                    background: 'var(--bg-tint-subtle)',
                     padding: '4px 12px',
                     borderRadius: 'var(--radius-sm)',
                     fontSize: '12px',

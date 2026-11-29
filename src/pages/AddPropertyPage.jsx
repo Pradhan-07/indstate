@@ -245,7 +245,7 @@ export default function AddPropertyPage() {
           /* Submission Success Screen */
           <div 
             style={{
-              background: '#FFFFFF',
+              background: 'var(--white)',
               borderRadius: 'var(--radius-lg)',
               border: '1px solid var(--border-color)',
               padding: '60px 30px',
@@ -253,8 +253,8 @@ export default function AddPropertyPage() {
               boxShadow: 'var(--shadow-md)'
             }}
           >
-            <CheckCircle2 size={64} color="var(--rera-green)" style={{ margin: '0 auto 16px auto' }} />
-            <h2 style={{ fontSize: '28px', color: 'var(--primary)', marginBottom: '8px' }}>
+            <CheckCircle2 size={64} color="var(--brass)" style={{ margin: '0 auto 16px auto' }} />
+            <h2 style={{ fontSize: '28px', color: 'var(--navy)', marginBottom: '8px' }}>
               Property Successfully Published!
             </h2>
             <p style={{ fontSize: '15px', color: 'var(--text-body)', maxWidth: '520px', margin: '0 auto 24px auto', lineHeight: 1.6 }}>
@@ -280,7 +280,7 @@ export default function AddPropertyPage() {
           /* Wizard Form Container */
           <div 
             style={{
-              background: '#FFFFFF',
+              background: 'var(--white)',
               borderRadius: 'var(--radius-lg)',
               border: '1px solid var(--border-color)',
               padding: '36px',
@@ -288,11 +288,7 @@ export default function AddPropertyPage() {
             }}
           >
             <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-              <span className="section-tag">
-                <Building2 size={13} />
-                Free Property Submission
-              </span>
-              <h1 style={{ fontSize: '28px', color: 'var(--primary)', marginBottom: '6px' }}>
+              <h1 style={{ fontSize: '28px', color: 'var(--navy)', marginBottom: '6px' }}>
                 Post Property on INDSTATE
               </h1>
               <p style={{ fontSize: '14px', color: 'var(--text-muted)' }}>
@@ -319,20 +315,20 @@ export default function AddPropertyPage() {
                       width: '32px',
                       height: '32px',
                       borderRadius: '50%',
-                      background: step >= st.s ? 'var(--saffron)' : '#FFFFFF',
-                      color: step >= st.s ? '#FFFFFF' : 'var(--text-muted)',
-                      border: step >= st.s ? '2px solid var(--saffron)' : '2px solid var(--border-color)',
+                      background: step >= st.s ? 'var(--navy)' : 'var(--white)',
+                      color: step >= st.s ? 'var(--white)' : 'var(--text-muted)',
+                      border: step >= st.s ? '2px solid var(--brass)' : '2px solid var(--border-color)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       fontSize: '13px',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       marginBottom: '6px'
                     }}
                   >
                     {st.s}
                   </div>
-                  <span style={{ fontSize: '11px', fontWeight: 600, color: step >= st.s ? 'var(--primary)' : 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 600, color: step >= st.s ? 'var(--navy)' : 'var(--text-muted)' }}>
                     {st.label}
                   </span>
                 </div>
@@ -346,10 +342,10 @@ export default function AddPropertyPage() {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '12px 16px',
-                  background: '#FEF2F2',
-                  border: '1px solid #FCA5A5',
+                  background: 'var(--bg-brass-tint)',
+                  border: '1px solid var(--border-brass)',
                   borderRadius: 'var(--radius-md)',
-                  color: '#DC2626',
+                  color: 'var(--navy)',
                   fontSize: '13px',
                   marginBottom: '20px'
                 }}
@@ -363,7 +359,7 @@ export default function AddPropertyPage() {
               {/* STEP 1: Basic Info */}
               {step === 1 && (
                 <div>
-                  <h3 style={{ fontSize: '18px', color: 'var(--primary)', marginBottom: '16px' }}>
+                  <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '16px' }}>
                     Step 1: Basic Details
                   </h3>
 
@@ -389,7 +385,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.purpose} 
                         onChange={e => setFormData({ ...formData, purpose: e.target.value })}
-                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: '#fff' }}
+                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--white)' }}
                       >
                         <option value="Buy">For Sale (Residential)</option>
                         <option value="Rent">For Rent</option>
@@ -406,7 +402,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.propertyType} 
                         onChange={e => setFormData({ ...formData, propertyType: e.target.value })}
-                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: '#fff' }}
+                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--white)' }}
                       >
                         <option value="Apartment">Apartment / Flat</option>
                         <option value="Independent Villa">Independent Villa / Bungalow</option>
@@ -427,7 +423,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.contactRole} 
                         onChange={e => setFormData({ ...formData, contactRole: e.target.value })}
-                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: '#fff' }}
+                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--white)' }}
                       >
                         <option value="Owner">Property Owner (0% Brokerage)</option>
                         <option value="Agent">Certified Channel Partner / Agent</option>
@@ -456,7 +452,7 @@ export default function AddPropertyPage() {
               {/* STEP 2: Location Details */}
               {step === 2 && (
                 <div>
-                  <h3 style={{ fontSize: '18px', color: 'var(--primary)', marginBottom: '16px' }}>
+                  <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '16px' }}>
                     Step 2: Location & Address (Indian Format)
                   </h3>
 
@@ -468,7 +464,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.state} 
                         onChange={handleStateChange}
-                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: '#fff' }}
+                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--white)' }}
                       >
                         <optgroup label="All 28 Indian States">
                           {INDIAN_STATES.map(s => (
@@ -490,7 +486,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.city} 
                         onChange={e => setFormData({ ...formData, city: e.target.value, locality: '' })}
-                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: '#fff' }}
+                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--white)' }}
                       >
                         {citiesList.map(c => (
                           <option key={c.name} value={c.name}>{c.name}</option>
@@ -549,14 +545,14 @@ export default function AddPropertyPage() {
               {/* STEP 3: Indian Specs & Carpet Area */}
               {step === 3 && (
                 <div>
-                  <h3 style={{ fontSize: '18px', color: 'var(--primary)', marginBottom: '16px' }}>
+                  <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '16px' }}>
                     Step 3: Carpet Area & Property Specifications
                   </h3>
 
                   <div 
                     style={{
-                      background: 'var(--rera-green-light)',
-                      border: '1px solid var(--rera-green-border)',
+                      background: 'var(--bg-tint-subtle)',
+                      border: '1px solid var(--border-brass)',
                       padding: '12px',
                       borderRadius: 'var(--radius-md)',
                       fontSize: '12px',
@@ -564,7 +560,7 @@ export default function AddPropertyPage() {
                       marginBottom: '18px'
                     }}
                   >
-                    🛡️ <strong>RERA Statutory Rule:</strong> Under Indian law, you must declare the <strong>Net Usable Carpet Area</strong> in sq.ft. (inside the walls). Exaggerated super built-up claims are restricted.
+                    <strong>RERA Statutory Rule:</strong> Under Indian law, you must declare the <strong>Net Usable Carpet Area</strong> in sq.ft. (inside the walls). Exaggerated super built-up claims are restricted.
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
@@ -602,7 +598,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.bhk} 
                         onChange={e => setFormData({ ...formData, bhk: Number(e.target.value) })}
-                        style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: '#fff' }}
+                        style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--white)' }}
                       >
                         <option value="1">1 BHK</option>
                         <option value="2">2 BHK</option>
@@ -617,7 +613,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.bathrooms} 
                         onChange={e => setFormData({ ...formData, bathrooms: Number(e.target.value) })}
-                        style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: '#fff' }}
+                        style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--white)' }}
                       >
                         <option value="1">1</option>
                         <option value="2">2</option>
@@ -631,7 +627,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.balconies} 
                         onChange={e => setFormData({ ...formData, balconies: Number(e.target.value) })}
-                        style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: '#fff' }}
+                        style={{ width: '100%', padding: '9px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--white)' }}
                       >
                         <option value="1">1</option>
                         <option value="2">2</option>
@@ -648,7 +644,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.facing} 
                         onChange={e => setFormData({ ...formData, facing: e.target.value })}
-                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', background: '#fff' }}
+                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--white)' }}
                       >
                         <option value="East (Vastu Compliant)">East Facing (Most Preferred)</option>
                         <option value="North-East (Ishan)">North-East (Ishan Corner)</option>
@@ -664,7 +660,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.furnishing} 
                         onChange={e => setFormData({ ...formData, furnishing: e.target.value })}
-                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', background: '#fff' }}
+                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--white)' }}
                       >
                         <option value="Semi-Furnished">Semi-Furnished (Kitchen & Wardrobes)</option>
                         <option value="Fully Furnished">Fully Furnished</option>
@@ -678,7 +674,7 @@ export default function AddPropertyPage() {
               {/* STEP 4: RERA & Indian Pricing */}
               {step === 4 && (
                 <div>
-                  <h3 style={{ fontSize: '18px', color: 'var(--primary)', marginBottom: '16px' }}>
+                  <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '16px' }}>
                     Step 4: RERA Registration & Indian Rupee Pricing
                   </h3>
 
@@ -713,7 +709,7 @@ export default function AddPropertyPage() {
                         style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none' }}
                       />
                       {formData.price && (
-                        <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--saffron)', marginTop: '4px', display: 'block' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--navy)', marginTop: '4px', display: 'block' }}>
                           Equivalent: {formatIndianPrice(Number(formData.price), formData.purpose === 'Rent')}
                         </span>
                       )}
@@ -741,7 +737,7 @@ export default function AddPropertyPage() {
                       <select 
                         value={formData.possessionStatus} 
                         onChange={e => setFormData({ ...formData, possessionStatus: e.target.value })}
-                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', background: '#fff' }}
+                        style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--white)' }}
                       >
                         <option value="Ready to Move">Ready to Move</option>
                         <option value="Under Construction">Under Construction</option>
@@ -767,7 +763,7 @@ export default function AddPropertyPage() {
               {/* STEP 5: Photos & Amenities */}
               {step === 5 && (
                 <div>
-                  <h3 style={{ fontSize: '18px', color: 'var(--primary)', marginBottom: '16px' }}>
+                  <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '16px' }}>
                     Step 5: Photos & Amenities (Supabase Storage)
                   </h3>
 
@@ -786,8 +782,8 @@ export default function AddPropertyPage() {
                         justifyContent: 'center',
                         padding: '28px 16px',
                         borderRadius: 'var(--radius-md)',
-                        border: '2px dashed var(--saffron)',
-                        background: 'var(--saffron-light)',
+                        border: '1.5px dashed var(--border-brass)',
+                        background: 'var(--bg-brass-tint)',
                         cursor: isUploadingImage ? 'not-allowed' : 'pointer',
                         textAlign: 'center',
                         transition: 'all 0.2s ease',
@@ -803,14 +799,14 @@ export default function AddPropertyPage() {
                         style={{ display: 'none' }} 
                       />
                       {isUploadingImage ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--saffron)' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--navy)' }}>
                           <Loader2 size={24} className="animate-spin" />
                           <span style={{ fontSize: '14px', fontWeight: 600 }}>Uploading to Supabase Storage...</span>
                         </div>
                       ) : (
                         <>
-                          <Upload size={32} color="var(--saffron)" style={{ marginBottom: '8px' }} />
-                          <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--primary)' }}>
+                          <Upload size={32} color="var(--brass)" style={{ marginBottom: '8px' }} />
+                          <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--navy)' }}>
                             Click to Upload Property Photos
                           </span>
                           <span style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -851,8 +847,8 @@ export default function AddPropertyPage() {
                                   position: 'absolute',
                                   top: '4px',
                                   right: '4px',
-                                  background: 'rgba(0,0,0,0.65)',
-                                  color: '#FFFFFF',
+                                  background: 'var(--navy)',
+                                  color: 'var(--white)',
                                   border: 'none',
                                   borderRadius: '50%',
                                   width: '20px',
@@ -874,7 +870,7 @@ export default function AddPropertyPage() {
 
                     {/* Quick Preset Architectures */}
                     <div style={{ background: 'var(--bg-page)', padding: '12px 14px', borderRadius: '6px', border: '1px solid var(--border-light)' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                         Quick Sample Photos (Click to attach):
                       </span>
                       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -893,10 +889,10 @@ export default function AddPropertyPage() {
                               borderRadius: '4px',
                               fontSize: '11px',
                               fontWeight: 600,
-                              background: '#FFFFFF',
+                              background: 'var(--white)',
                               border: '1px solid var(--border-color)',
                               cursor: 'pointer',
-                              color: 'var(--primary)'
+                              color: 'var(--navy)'
                             }}
                           >
                             {preset.label}
@@ -920,8 +916,8 @@ export default function AddPropertyPage() {
                             gap: '8px',
                             padding: '8px 12px',
                             borderRadius: '6px',
-                            background: formData.amenities.includes(am) ? 'var(--saffron-light)' : 'var(--bg-page)',
-                            border: formData.amenities.includes(am) ? '1px solid var(--saffron-border)' : '1px solid var(--border-color)',
+                            background: formData.amenities.includes(am) ? 'var(--bg-brass-tint)' : 'var(--bg-page)',
+                            border: formData.amenities.includes(am) ? '1px solid var(--border-brass)' : '1px solid var(--border-color)',
                             fontSize: '12px',
                             cursor: 'pointer'
                           }}
@@ -930,7 +926,7 @@ export default function AddPropertyPage() {
                             type="checkbox"
                             checked={formData.amenities.includes(am)}
                             onChange={() => toggleAmenity(am)}
-                            style={{ accentColor: 'var(--saffron)' }}
+                            style={{ accentColor: 'var(--navy)' }}
                           />
                           <span>{am}</span>
                         </label>

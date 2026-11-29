@@ -1,37 +1,34 @@
 import React from 'react';
-import { 
-  CheckCircle, Sparkles, Shield, Zap, 
-  Wifi, Dumbbell, Waves, Trees, Car 
-} from 'lucide-react';
+import { CheckCircle, CheckSquare } from 'lucide-react';
 
 export default function AmenitiesGrid({ amenities = [] }) {
   if (!amenities || amenities.length === 0) return null;
 
   return (
-    <div 
+    <div
       style={{
-        background: '#FFFFFF',
+        background: 'var(--white)',
         borderRadius: 'var(--radius-lg)',
         border: '1px solid var(--border-color)',
-        padding: '28px',
-        marginBottom: '32px',
+        padding: '26px',
+        marginBottom: '28px',
         boxShadow: 'var(--shadow-xs)'
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-        <Sparkles size={22} color="var(--primary)" />
-        <h3 style={{ fontSize: '20px', color: 'var(--primary)' }}>Amenities & Lifestyle Features</h3>
+        <CheckSquare size={20} color="var(--navy)" />
+        <h3 style={{ fontSize: '20px', color: 'var(--navy)' }}>Amenities & Lifestyle Features</h3>
       </div>
 
-      <div 
+      <div
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-          gap: '14px'
+          gap: '12px'
         }}
       >
         {amenities.map((item, idx) => (
-          <div 
+          <div
             key={idx}
             style={{
               display: 'flex',
@@ -39,14 +36,14 @@ export default function AmenitiesGrid({ amenities = [] }) {
               gap: '10px',
               padding: '10px 14px',
               borderRadius: 'var(--radius-md)',
-              background: 'var(--bg-page)',
+              background: 'var(--bg-tint-subtle)',
               border: '1px solid var(--border-light)',
-              fontSize: '13px',
+              fontSize: '13.5px',
               fontWeight: 500,
-              color: 'var(--text-main)'
+              color: 'var(--navy)'
             }}
           >
-            <CheckCircle size={16} color="var(--rera-green)" />
+            <CheckCircle size={15} color="var(--brass)" />
             <span>{item}</span>
           </div>
         ))}

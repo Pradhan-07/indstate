@@ -3,14 +3,14 @@ import IndstateLogo from '../common/IndstateLogo';
 
 export default function AuthLoadingScreen({ message = 'Verifying secure session...' }) {
   return (
-    <div 
+    <div
       style={{
         position: 'fixed',
         top: 0,
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: 'var(--white)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -19,7 +19,7 @@ export default function AuthLoadingScreen({ message = 'Verifying secure session.
         padding: '24px'
       }}
     >
-      <div 
+      <div
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -29,38 +29,31 @@ export default function AuthLoadingScreen({ message = 'Verifying secure session.
         }}
       >
         <IndstateLogo height={48} />
-        
-        {/* Sleek branded loader */}
+
         <div style={{ position: 'relative', width: '40px', height: '40px', marginTop: '10px' }}>
-          <div 
+          <div
             style={{
               position: 'absolute',
               inset: 0,
               borderRadius: '50%',
-              border: '3px solid rgba(15, 27, 61, 0.1)',
-              borderTopColor: 'var(--saffron)',
+              border: '3px solid var(--border-color)',
+              borderTopColor: 'var(--brass)',
               animation: 'spin 0.8s linear infinite'
             }}
           />
         </div>
 
-        <p 
+        <p
           style={{
             fontSize: '13px',
             fontWeight: 600,
-            color: 'var(--primary)',
-            letterSpacing: '0.5px'
+            color: 'var(--navy)',
+            letterSpacing: '0.02em'
           }}
         >
           {message}
         </p>
       </div>
-
-      <style>{`
-        @keyframes spin {
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
     </div>
   );
 }

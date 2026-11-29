@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  ShieldCheck, Star, Phone, MessageSquare, 
+  ShieldCheck, Phone, MessageSquare, 
   MapPin, Search, CheckCircle, Award 
 } from 'lucide-react';
 import { INITIAL_AGENTS } from '../data/initialAgents';
@@ -24,10 +24,6 @@ export default function AgentsPage() {
       <div className="container">
         {/* Header */}
         <div className="section-header">
-          <span className="section-tag">
-            <ShieldCheck size={13} />
-            Verified Advisors Directory
-          </span>
           <h1 className="section-title">Meet Certified RERA Real Estate Agents</h1>
           <p className="section-subtitle">
             Connect with vetted Indian property specialists with proven transaction track records and legal compliance.
@@ -37,7 +33,7 @@ export default function AgentsPage() {
         {/* Search & City Filter Bar */}
         <div 
           style={{
-            background: '#FFFFFF',
+            background: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
             border: '1px solid var(--border-color)',
             padding: '16px 20px',
@@ -61,11 +57,11 @@ export default function AgentsPage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <MapPin size={16} color="var(--saffron)" />
+            <MapPin size={16} color="var(--brass)" />
             <select
               value={selectedCity}
               onChange={e => setSelectedCity(e.target.value)}
-              style={{ padding: '8px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '13px', background: '#fff' }}
+              style={{ padding: '8px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', fontSize: '13px', background: 'var(--white)' }}
             >
               <option value="">All Indian Cities</option>
               <option value="Mumbai">Mumbai</option>
@@ -90,7 +86,7 @@ export default function AgentsPage() {
             <div 
               key={agent.id}
               style={{
-                background: '#FFFFFF',
+                background: 'var(--white)',
                 borderRadius: 'var(--radius-lg)',
                 border: '1px solid var(--border-color)',
                 padding: '24px',
@@ -112,17 +108,17 @@ export default function AgentsPage() {
                 <img 
                   src={agent.avatar} 
                   alt={agent.name} 
-                  style={{ width: '70px', height: '70px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--saffron)' }}
+                  style={{ width: '70px', height: '70px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--brass)' }}
                 />
                 <div>
-                  <h3 style={{ fontSize: '18px', color: 'var(--primary)', marginBottom: '2px' }}>
+                  <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '2px' }}>
                     <Link to={`/agent/${agent.id}`}>{agent.name}</Link>
                   </h3>
                   <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>
                     {agent.agency}
                   </span>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#D97706', fontSize: '13px', fontWeight: 700, marginTop: '4px' }}>
-                    <Star size={14} fill="#D97706" />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--navy)', fontSize: '13px', fontWeight: 600, marginTop: '4px' }}>
+                    <Award size={14} color="var(--brass)" />
                     <span>{agent.rating} ({agent.reviewCount} Reviews)</span>
                   </div>
                 </div>
@@ -131,8 +127,8 @@ export default function AgentsPage() {
               {/* RERA Badge */}
               <div 
                 style={{
-                  background: 'var(--rera-green-light)',
-                  color: 'var(--rera-green)',
+                  background: 'var(--bg-tint-subtle)',
+                  color: 'var(--navy)',
                   padding: '6px 12px',
                   borderRadius: 'var(--radius-sm)',
                   fontSize: '11px',
@@ -192,7 +188,7 @@ export default function AgentsPage() {
                   target="_blank" 
                   rel="noreferrer"
                   className="btn btn-primary btn-sm"
-                  style={{ background: 'var(--success)', borderColor: 'var(--success)' }}
+                  style={{ background: 'var(--navy)', borderColor: 'var(--navy)' }}
                 >
                   <MessageSquare size={14} />
                   <span>WhatsApp</span>

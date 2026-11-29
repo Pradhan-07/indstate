@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <rect width="64" height="64" rx="8" fill="#FFFFFF" stroke="#0F1E3A" stroke-opacity="0.16" stroke-width="2" />
   <!-- Growth Trajectory Arc -->
-  <path d="M 12 50 C 22 47, 34 38, 52 14" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
-  <circle cx="12" cy="50" r="2.5" fill="#64748B" />
-  <circle cx="52" cy="14" r="2.5" fill="#64748B" />
+  <path d="M 12 50 C 22 47, 34 38, 52 14" stroke="#B08A3E" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="12" cy="50" r="2.5" fill="#B08A3E" />
+  <circle cx="52" cy="14" r="2.5" fill="#B08A3E" />
   <!-- IND Text -->
-  <text x="32" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="900" fill="#1B3679" text-anchor="middle" letter-spacing="-0.5">IND</text>
+  <text x="32" y="39" font-family="'Source Serif 4', Georgia, serif" font-size="19" font-weight="600" fill="#0F1E3A" text-anchor="middle">IND</text>
 </svg>

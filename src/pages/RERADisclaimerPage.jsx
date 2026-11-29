@@ -12,10 +12,6 @@ export default function RERADisclaimerPage() {
       <div className="container" style={{ maxWidth: '920px' }}>
         {/* Header */}
         <div className="section-header">
-          <span className="section-tag" style={{ background: 'var(--rera-green-light)', borderColor: 'var(--rera-green-border)', color: 'var(--rera-green)' }}>
-            <ShieldCheck size={13} />
-            Statutory Legal Compliance
-          </span>
           <h1 className="section-title">RERA Compliance & Buyer Legal Disclaimer</h1>
           <p className="section-subtitle">
             Real Estate (Regulation and Development) Act, 2016 (Act No. 16 of 2016) Disclosure for Property Buyers and Investors in India.
@@ -25,20 +21,20 @@ export default function RERADisclaimerPage() {
         {/* Legal Advisory Banner */}
         <div 
           style={{
-            background: '#FFFFFF',
+            background: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
-            border: '2px solid var(--rera-green)',
+            border: '1.5px solid var(--border-brass)',
             padding: '32px',
             marginBottom: '36px',
             boxShadow: 'var(--shadow-sm)'
           }}
         >
           <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-            <div style={{ background: 'var(--rera-green-light)', color: 'var(--rera-green)', padding: '14px', borderRadius: '50%' }}>
+            <div style={{ background: 'var(--bg-tint)', color: 'var(--navy)', padding: '14px', borderRadius: 'var(--radius-md)' }}>
               <ShieldCheck size={32} />
             </div>
             <div>
-              <h2 style={{ fontSize: '20px', color: 'var(--primary)', marginBottom: '8px' }}>
+              <h2 style={{ fontSize: '20px', color: 'var(--navy)', marginBottom: '8px' }}>
                 INDSTATE's 100% RERA Verification Guarantee
               </h2>
               <p style={{ fontSize: '14px', color: 'var(--text-body)', lineHeight: 1.7 }}>
@@ -50,13 +46,13 @@ export default function RERADisclaimerPage() {
 
         {/* 4 Core Pillars of RERA Protection */}
         <div style={{ marginBottom: '40px' }}>
-          <h3 style={{ fontSize: '22px', color: 'var(--primary)', marginBottom: '18px' }}>
+          <h3 style={{ fontSize: '22px', color: 'var(--navy)', marginBottom: '18px' }}>
             Key Consumer Rights Protected Under the RERA Act 2016
           </h3>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
-            <div style={{ background: '#FFFFFF', padding: '24px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
-              <div style={{ color: 'var(--saffron)', fontWeight: 700, fontSize: '16px', marginBottom: '8px' }}>
+            <div style={{ background: 'var(--white)', padding: '24px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+              <div style={{ color: 'var(--navy)', fontWeight: 600, fontSize: '16px', marginBottom: '8px' }}>
                 1. Mandatory Carpet Area
               </div>
               <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
@@ -64,8 +60,8 @@ export default function RERADisclaimerPage() {
               </p>
             </div>
 
-            <div style={{ background: '#FFFFFF', padding: '24px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
-              <div style={{ color: 'var(--rera-green)', fontWeight: 700, fontSize: '16px', marginBottom: '8px' }}>
+            <div style={{ background: 'var(--white)', padding: '24px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+              <div style={{ color: 'var(--navy)', fontWeight: 600, fontSize: '16px', marginBottom: '8px' }}>
                 2. 70% Escrow Account
               </div>
               <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
@@ -73,8 +69,8 @@ export default function RERADisclaimerPage() {
               </p>
             </div>
 
-            <div style={{ background: '#FFFFFF', padding: '24px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
-              <div style={{ color: '#0284C7', fontWeight: 700, fontSize: '16px', marginBottom: '8px' }}>
+            <div style={{ background: 'var(--white)', padding: '24px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+              <div style={{ color: 'var(--navy)', fontWeight: 600, fontSize: '16px', marginBottom: '8px' }}>
                 3. Delay Compensation
               </div>
               <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
@@ -82,8 +78,8 @@ export default function RERADisclaimerPage() {
               </p>
             </div>
 
-            <div style={{ background: '#FFFFFF', padding: '24px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
-              <div style={{ color: '#7C3AED', fontWeight: 700, fontSize: '16px', marginBottom: '8px' }}>
+            <div style={{ background: 'var(--white)', padding: '24px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+              <div style={{ color: 'var(--brass)', fontWeight: 600, fontSize: '16px', marginBottom: '8px' }}>
                 4. 5-Year Structural Defect
               </div>
               <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
@@ -96,14 +92,14 @@ export default function RERADisclaimerPage() {
         {/* Directory of State RERA Portals */}
         <div 
           style={{
-            background: '#FFFFFF',
+            background: 'var(--white)',
             borderRadius: 'var(--radius-lg)',
             border: '1px solid var(--border-color)',
             padding: '32px',
             marginBottom: '40px'
           }}
         >
-          <h3 style={{ fontSize: '20px', color: 'var(--primary)', marginBottom: '8px' }}>
+          <h3 style={{ fontSize: '20px', color: 'var(--navy)', marginBottom: '8px' }}>
             Official State Real Estate Regulatory Authority (RERA) Portals
           </h3>
           <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '24px' }}>
@@ -127,12 +123,12 @@ export default function RERADisclaimerPage() {
                   border: '1px solid var(--border-color)',
                   fontSize: '13px',
                   fontWeight: 600,
-                  color: 'var(--primary)',
+                  color: 'var(--navy)',
                   transition: 'var(--transition)'
                 }}
                 onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = 'var(--rera-green)';
-                  e.currentTarget.style.background = 'var(--rera-green-light)';
+                  e.currentTarget.style.borderColor = 'var(--navy)';
+                  e.currentTarget.style.background = 'var(--bg-tint)';
                 }}
                 onMouseLeave={e => {
                   e.currentTarget.style.borderColor = 'var(--border-color)';
@@ -140,10 +136,10 @@ export default function RERADisclaimerPage() {
                 }}
               >
                 <div>
-                  <div style={{ fontWeight: 700 }}>{portal.name}</div>
+                  <div style={{ fontWeight: 600 }}>{portal.name}</div>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{portal.state}</div>
                 </div>
-                <ExternalLink size={15} color="var(--rera-green)" />
+                <ExternalLink size={15} color="var(--brass)" />
               </a>
             ))}
           </div>
@@ -151,14 +147,14 @@ export default function RERADisclaimerPage() {
 
         {/* Smooth Accordion FAQ Section */}
         <div style={{ marginBottom: '40px' }}>
-          <h3 style={{ fontSize: '22px', color: 'var(--primary)', marginBottom: '16px' }}>
+          <h3 style={{ fontSize: '22px', color: 'var(--navy)', marginBottom: '16px' }}>
             Frequently Asked Legal & RERA Questions
           </h3>
           <Accordion items={FAQS_DATA} />
         </div>
 
         {/* Intermediary Disclaimer Text */}
-        <div style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.7, background: 'var(--bg-alt)', padding: '20px', borderRadius: 'var(--radius-md)' }}>
+        <div style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.7, background: 'var(--bg-tint-subtle)', padding: '20px', borderRadius: 'var(--radius-md)' }}>
           <strong style={{ color: 'var(--text-main)' }}>Statutory Notice:</strong> The information and visual renders displayed on INDSTATE are intended for general awareness and guidance purposes only. While INDSTATE conducts preliminary verification of RERA registration credentials, all buyers and tenants are strongly advised to independently verify land titles, encumbrance certificates, approved municipal layout sanctions, and occupancy certificates directly on respective State RERA websites before entering into registered sale agreements or making financial disbursements. INDSTATE Technologies India Pvt. Ltd. shall not be held liable for discrepancies between developer marketing materials and registered statutory filings.
         </div>
       </div>

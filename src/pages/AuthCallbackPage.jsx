@@ -106,7 +106,7 @@ export default function AuthCallbackPage() {
         style={{
           width: '100%',
           maxWidth: '440px',
-          background: '#FFFFFF',
+          background: 'var(--white)',
           borderRadius: 'var(--radius-lg)',
           boxShadow: 'var(--shadow-lg)',
           border: '1px solid var(--border-color)',
@@ -129,14 +129,14 @@ export default function AuthCallbackPage() {
                 width: '48px',
                 height: '48px',
                 borderRadius: '50%',
-                background: '#FEF2F2',
-                color: '#DC2626',
+                background: 'var(--bg-brass-tint)',
+                color: 'var(--navy)',
                 marginBottom: '14px'
               }}
             >
               <AlertCircle size={26} />
             </div>
-            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--primary)', marginBottom: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--navy)', marginBottom: '8px' }}>
               Sign-in could not be completed
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5, marginBottom: '20px' }}>
@@ -160,14 +160,14 @@ export default function AuthCallbackPage() {
                 width: '54px',
                 height: '54px',
                 borderRadius: '50%',
-                background: 'rgba(235, 94, 40, 0.1)',
-                color: 'var(--saffron)',
+                background: 'var(--bg-brass-tint)',
+                color: 'var(--brass)',
                 marginBottom: '16px'
               }}
             >
               <Loader2 size={28} className="spin-slow" />
             </div>
-            <h2 style={{ fontSize: '19px', fontWeight: 700, color: 'var(--primary)', marginBottom: '8px' }}>
+            <h2 style={{ fontSize: '19px', fontWeight: 600, color: 'var(--navy)', marginBottom: '8px' }}>
               Completing secure sign-in...
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
@@ -181,7 +181,7 @@ export default function AuthCallbackPage() {
                 justifyContent: 'center', 
                 gap: '6px', 
                 fontSize: '12px', 
-                color: 'var(--rera-green)' 
+                color: 'var(--navy)' 
               }}
             >
               <ShieldCheck size={14} />

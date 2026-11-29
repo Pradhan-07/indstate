@@ -80,12 +80,12 @@ export default function LeadNotificationAdminPanel() {
       {/* Overview Banner */}
       <div 
         style={{
-          background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-          color: '#FFFFFF',
+          background: 'var(--navy)',
+          color: 'var(--white)',
           padding: '24px',
           borderRadius: 'var(--radius-lg)',
           marginBottom: '20px',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          border: '1px solid color-mix(in srgb, var(--white) 14%, transparent)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -95,15 +95,15 @@ export default function LeadNotificationAdminPanel() {
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span style={{ background: 'var(--success)', padding: '4px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 700, color: '#fff', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#fff', display: 'inline-block' }}></span>
+            <span style={{ background: 'var(--navy)', padding: '4px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 600, color: 'var(--white)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--white)', display: 'inline-block' }}></span>
               ACTIVE SYSTEM
             </span>
-            <h3 style={{ fontSize: '18px', color: '#FFFFFF', margin: 0 }}>
+            <h3 style={{ fontSize: '18px', color: 'var(--white)', margin: 0 }}>
               Automated WhatsApp Call & Lead Alerts
             </h3>
           </div>
-          <p style={{ fontSize: '13px', color: '#94A3B8', margin: 0, lineHeight: 1.5 }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-on-navy-muted)', margin: 0, lineHeight: 1.5 }}>
             Every call button, WhatsApp contact click, callback form submission, or chatbot agent request instantly dispatches a notification to your team at <strong>{ADMIN_HELPLINE_PHONE}</strong>.
           </p>
         </div>
@@ -117,14 +117,14 @@ export default function LeadNotificationAdminPanel() {
             style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px' }}
           >
             {testing ? <RefreshCw size={14} className="spin" /> : <Send size={14} />}
-            <span>{testing ? 'Dispatching...' : '🧪 Send Test Lead Alert'}</span>
+            <span>{testing ? 'Dispatching...' : 'Send Test Lead Alert'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShowConfig(!showConfig)}
             className="btn btn-outline btn-sm"
-            style={{ borderColor: '#475569', color: '#CBD5E1', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            style={{ borderColor: 'var(--border-brass)', color: 'var(--white)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
             <Settings size={14} />
             <span>{showConfig ? 'Hide Config' : 'WABA Config'}</span>
@@ -138,9 +138,9 @@ export default function LeadNotificationAdminPanel() {
           style={{
             padding: '12px 18px',
             borderRadius: 'var(--radius-md)',
-            background: testResult.success ? 'var(--rera-green-light)' : '#FEE2E2',
-            border: `1px solid ${testResult.success ? 'var(--rera-green)' : '#EF4444'}`,
-            color: testResult.success ? 'var(--rera-green)' : '#DC2626',
+            background: testResult.success ? 'var(--bg-tint-subtle)' : 'var(--bg-brass-tint)',
+            border: `1px solid ${testResult.success ? 'var(--navy)' : 'var(--brass)'}`,
+            color: testResult.success ? 'var(--navy)' : 'var(--navy)',
             fontSize: '13px',
             marginBottom: '16px',
             display: 'flex',
@@ -157,7 +157,7 @@ export default function LeadNotificationAdminPanel() {
       {showConfig && (
         <div 
           style={{
-            background: '#F8FAFC',
+            background: 'var(--bg-tint-subtle)',
             border: '1px solid var(--border-color)',
             borderRadius: 'var(--radius-lg)',
             padding: '24px',
@@ -165,8 +165,8 @@ export default function LeadNotificationAdminPanel() {
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h4 style={{ fontSize: '16px', color: 'var(--primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <ShieldCheck size={18} color="var(--rera-green)" />
+            <h4 style={{ fontSize: '16px', color: 'var(--navy)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <ShieldCheck size={18} color="var(--brass)" />
               WhatsApp Business Platform (WABA) & API Integration
             </h4>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -254,7 +254,7 @@ export default function LeadNotificationAdminPanel() {
                 Save Configuration
               </button>
               {savedSuccess && (
-                <span style={{ fontSize: '12px', color: 'var(--rera-green)', fontWeight: 600 }}>
+                <span style={{ fontSize: '12px', color: 'var(--navy)', fontWeight: 600 }}>
                   ✓ Settings saved successfully!
                 </span>
               )}
@@ -266,7 +266,7 @@ export default function LeadNotificationAdminPanel() {
       {/* Notifications Log Table */}
       <div 
         style={{
-          background: '#FFFFFF',
+          background: 'var(--white)',
           borderRadius: 'var(--radius-lg)',
           border: '1px solid var(--border-color)',
           padding: '24px',
@@ -275,8 +275,8 @@ export default function LeadNotificationAdminPanel() {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
           <div>
-            <h4 style={{ fontSize: '17px', color: 'var(--primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Bell size={18} color="var(--saffron)" />
+            <h4 style={{ fontSize: '17px', color: 'var(--navy)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Bell size={18} color="var(--brass)" />
               Real-Time Call Request Alerts Log ({notifications.length})
             </h4>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -298,7 +298,7 @@ export default function LeadNotificationAdminPanel() {
         {notifications.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '36px 20px', background: 'var(--bg-page)', borderRadius: '8px' }}>
             <Phone size={32} color="var(--text-muted)" style={{ margin: '0 auto 10px auto' }} />
-            <h5 style={{ fontSize: '15px', color: 'var(--primary)', marginBottom: '4px' }}>No Call Requests Recorded Yet</h5>
+            <h5 style={{ fontSize: '15px', color: 'var(--navy)', marginBottom: '4px' }}>No Call Requests Recorded Yet</h5>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)', maxWidth: '420px', margin: '0 auto 14px auto' }}>
               Click any Call or WhatsApp button on a property card, request a callback, or click below to trigger a test alert.
             </p>
@@ -337,10 +337,10 @@ export default function LeadNotificationAdminPanel() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <span 
                           style={{
-                            background: item.status.includes('DELIVERED') ? 'var(--rera-green-light)' : '#E0F2FE',
-                            color: item.status.includes('DELIVERED') ? 'var(--rera-green)' : '#0369A1',
+                            background: item.status.includes('DELIVERED') ? 'var(--bg-tint-subtle)' : 'var(--bg-brass-tint)',
+                            color: item.status.includes('DELIVERED') ? 'var(--navy)' : 'var(--navy)',
                             fontSize: '11px',
-                            fontWeight: 700,
+                            fontWeight: 600,
                             padding: '3px 8px',
                             borderRadius: '4px',
                             display: 'inline-flex',
@@ -352,21 +352,21 @@ export default function LeadNotificationAdminPanel() {
                           {item.status.includes('DELIVERED') ? 'API Delivered' : 'Logged & Ready'}
                         </span>
 
-                        <span style={{ background: '#F1F5F9', color: '#475569', fontSize: '11px', padding: '3px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                        <span style={{ background: 'var(--bg-tint)', color: 'var(--text-body)', fontSize: '11px', padding: '3px 8px', borderRadius: '4px', fontWeight: 600 }}>
                           {item.source}
                         </span>
 
                         <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                          ⏰ {item.timestamp}
+                          {item.timestamp}
                         </span>
                       </div>
 
-                      <h4 style={{ fontSize: '15px', color: 'var(--primary)', marginTop: '6px', marginBottom: '2px' }}>
+                      <h4 style={{ fontSize: '15px', color: 'var(--navy)', marginTop: '6px', marginBottom: '2px' }}>
                         {item.propertyTitle || 'General Web Inquiry'}
                       </h4>
 
                       <div style={{ fontSize: '13px', color: 'var(--text-body)' }}>
-                        Lead: <strong>{item.leadName}</strong> • Phone: <strong style={{ color: 'var(--primary)' }}>{item.leadPhone}</strong>
+                        Lead: <strong>{item.leadName}</strong> • Phone: <strong style={{ color: 'var(--navy)' }}>{item.leadPhone}</strong>
                       </div>
                     </div>
 
@@ -379,7 +379,7 @@ export default function LeadNotificationAdminPanel() {
                           style={{ padding: '5px 10px', fontSize: '12px' }}
                           title="Call Lead directly"
                         >
-                          <Phone size={13} color="var(--primary)" />
+                          <Phone size={13} color="var(--navy)" />
                           <span>Call Lead</span>
                         </a>
                       )}
@@ -390,7 +390,7 @@ export default function LeadNotificationAdminPanel() {
                           target="_blank"
                           rel="noreferrer"
                           className="btn btn-sm"
-                          style={{ background: 'var(--success)', color: '#fff', padding: '5px 10px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                          style={{ background: 'var(--navy)', color: 'var(--white)', padding: '5px 10px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                           title="Chat with lead on WhatsApp"
                         >
                           <MessageSquare size={13} />
@@ -417,7 +417,7 @@ export default function LeadNotificationAdminPanel() {
                         style={{ padding: '5px 8px', fontSize: '12px' }}
                         title="Copy formatted notification text"
                       >
-                        {copiedId === item.id ? <Check size={13} color="var(--success)" /> : <Copy size={13} />}
+                        {copiedId === item.id ? <Check size={13} color="var(--navy)" /> : <Copy size={13} />}
                       </button>
                     </div>
                   </div>
@@ -425,12 +425,12 @@ export default function LeadNotificationAdminPanel() {
                   {/* Message Preview Box */}
                   <div 
                     style={{
-                      background: '#FFFFFF',
+                      background: 'var(--white)',
                       padding: '10px 14px',
                       borderRadius: '6px',
                       border: '1px solid var(--border-light)',
                       fontSize: '12px',
-                      color: '#334155',
+                      color: 'var(--text-body)',
                       whiteSpace: 'pre-wrap',
                       fontFamily: 'monospace',
                       maxHeight: '130px',

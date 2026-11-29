@@ -50,10 +50,6 @@ export default function ContactPage() {
     <div style={{ padding: '40px 0 80px 0', background: 'var(--bg-page)' }}>
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">
-            <Mail size={13} />
-            Connect With Us
-          </span>
           <h1 className="section-title">Contact INDSTATE City Hubs</h1>
           <p className="section-subtitle">
             Have questions about listing a property, RERA validation, or booking physical site visits? We are here to help.
@@ -64,14 +60,14 @@ export default function ContactPage() {
           {/* Contact Form */}
           <div 
             style={{
-              background: '#FFFFFF',
+              background: 'var(--white)',
               borderRadius: 'var(--radius-lg)',
               border: '1px solid var(--border-color)',
               padding: 'clamp(18px, 4vw, 36px)',
               boxShadow: 'var(--shadow-xs)'
             }}
           >
-            <h3 style={{ fontSize: '20px', color: 'var(--primary)', marginBottom: '16px' }}>
+            <h3 style={{ fontSize: '20px', color: 'var(--navy)', marginBottom: '16px' }}>
               Send an Inquiry
             </h3>
 
@@ -119,7 +115,7 @@ export default function ContactPage() {
                 <select
                   value={formData.city}
                   onChange={e => setFormData({ ...formData, city: e.target.value })}
-                  style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: '#fff' }}
+                  style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', background: 'var(--white)' }}
                 >
                   <option value="Mumbai">Mumbai</option>
                   <option value="Bengaluru">Bengaluru</option>
@@ -153,8 +149,8 @@ export default function ContactPage() {
 
           {/* Regional Hubs Directory */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-            <div style={{ background: '#FFFFFF', padding: '24px', borderRadius: 'var(--radius-lg)', border: '1.5px solid var(--saffron)' }}>
-              <h4 style={{ fontSize: '16px', color: 'var(--primary)', marginBottom: '8px' }}>
+            <div style={{ background: 'var(--white)', padding: '24px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-brass)' }}>
+              <h4 style={{ fontSize: '16px', color: 'var(--navy)', marginBottom: '8px' }}>
                 Helpline Assistance
               </h4>
               <a 
@@ -167,7 +163,7 @@ export default function ContactPage() {
                     context: 'User clicked on Helpline WhatsApp contact from Contact Page'
                   });
                 }}
-                style={{ fontSize: '24px', fontWeight: 800, color: 'var(--saffron)', fontFamily: 'var(--font-display)', marginBottom: '8px', display: 'block', textDecoration: 'none' }}
+                style={{ fontSize: '24px', fontWeight: 600, color: 'var(--brass)', fontFamily: 'var(--font-display)', marginBottom: '8px', display: 'block', textDecoration: 'none' }}
                 title="Chat on WhatsApp"
               >
                 +91 6207 211 360
@@ -175,10 +171,10 @@ export default function ContactPage() {
               <div style={{ marginBottom: '8px' }}>
                 <a 
                   href="mailto:ind.state.build@gmail.com" 
-                  style={{ fontSize: '14px', color: 'var(--primary)', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  style={{ fontSize: '14px', color: 'var(--navy)', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                   title="Send an email"
                 >
-                  <span>✉️ ind.state.build@gmail.com</span>
+                  <span>ind.state.build@gmail.com</span>
                 </a>
               </div>
               <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -190,21 +186,21 @@ export default function ContactPage() {
               <div 
                 key={idx}
                 style={{
-                  background: '#FFFFFF',
+                  background: 'var(--white)',
                   borderRadius: 'var(--radius-lg)',
                   border: '1px solid var(--border-color)',
                   padding: '20px',
                   boxShadow: 'var(--shadow-xs)'
                 }}
               >
-                <h4 style={{ fontSize: '16px', color: 'var(--primary)', marginBottom: '6px' }}>{off.city}</h4>
+                <h4 style={{ fontSize: '16px', color: 'var(--navy)', marginBottom: '6px' }}>{off.city}</h4>
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '10px', display: 'flex', gap: '6px' }}>
-                  <MapPin size={16} color="var(--saffron)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <MapPin size={16} color="var(--brass)" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <span>{off.address}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 600, borderTop: '1px solid var(--border-light)', paddingTop: '8px' }}>
-                  <span>📞 {off.phone}</span>
-                  <span style={{ color: 'var(--saffron)' }}>✉️ {off.email}</span>
+                  <span>{off.phone}</span>
+                  <span style={{ color: 'var(--navy)' }}>{off.email}</span>
                 </div>
               </div>
             ))}
