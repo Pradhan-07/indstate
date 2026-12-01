@@ -4,12 +4,14 @@
 
 INDSTATE is a full-featured real estate marketplace web app built with **React + Vite** and **Supabase**. Buyers can browse, filter, compare, and visit properties; owners and agents can list properties and manage leads — all in one place.
 
+**Live demo:** [indstate.vercel.app](https://indstate.vercel.app/)
+
 ---
 
 ## ✨ Features
 
 ### For Buyers & Renters
-- **Property browsing & search** — listings across Indian states and cities, with categories: apartments, villas, penthouses, builder floors, commercial spaces, farm plots, and PG / co-living
+- **Property browsing & search** — listings across Indian states and cities, with categories: apartments, villas, penthouses, builder floors, commercial spaces, farm plots, and PG / co-living (with a property-categories animation video)
 - **Advanced filters & sorting** — filter sidebar and sort bar on the properties page
 - **Interactive map view** — Leaflet-based map to explore properties by location
 - **Rich property detail pages** — photo gallery, floor plans, amenities grid, nearby places, property overview, and agent contact card
@@ -18,6 +20,13 @@ INDSTATE is a full-featured real estate marketplace web app built with **React +
 - **Schedule a site visit** — book a visit directly from a property's page
 - **Quick preview modal** — peek at a property without leaving the listing page
 
+### Home Page Experience
+- **Hero search, property types, featured listings & popular cities** sections
+- **Why INDSTATE** — six trust cards (RERA, zero brokerage, carpet area, home loans, site visits, Vastu)
+- **How it works** (sticky scroll section), **agent showcase, testimonials & blog preview**
+- **Partner logo marquee** — banks and builders (SBI, HDFC, ICICI, Axis, Kotak, PNB, Godrej, DLF, Lodha, Sobha, Prestige, Brigade, Raheja, Tata)
+- **3-second brand intro animation** on load, with fast (<250 ms) fade page transitions and scroll-to-top on navigation
+
 ### For Owners, Agents & Admins
 - **Add property** — authenticated users can list a new property (protected route)
 - **User dashboard & profile** — manage your listings and account
@@ -25,10 +34,26 @@ INDSTATE is a full-featured real estate marketplace web app built with **React +
 - **Admin panel** — chatbot administration and lead-notification management
 
 ### Platform
-- **Authentication** — email/password registration and login, Google sign-in, OTP input, forgot-password flow, and protected routes (Supabase Auth)
-- **Hinglish AI chatbot** — floating assistant backed by a real-estate knowledge base (200-entry knowledge dataset included in `public/data/`)
+- **Authentication** — email/password registration and login, Google sign-in (with prompt modal), OTP input, password-strength indicator, forgot-password flow, auth callback handling, and protected routes (Supabase Auth)
+- **Hinglish AI chatbot** — floating assistant with an orb avatar, backed by a RAG knowledge engine with vector search, an FAQ knowledge base, and a 200-entry knowledge dataset included in `public/data/` (CSV + JSON)
 - **Blog** — real-estate articles with individual post pages
 - **Informational pages** — About, Contact, RERA Disclaimer, Privacy Policy, and Terms & Conditions
+- **Custom 404 page** for unknown routes
+
+---
+
+## 🎨 Design
+
+INDSTATE uses a two-colour design system defined in `src/index.css`:
+
+| Token | Value |
+|---|---|
+| Deep Navy | `#0F1E3A` — headings, dark sections, primary text |
+| Muted Brass | `#B08A3E` — accents, focus borders, highlights |
+| Typography | Source Serif 4 (headings) + Public Sans (UI & body) |
+| Radii | Modest 6–10 px corners; calm 0.22–0.38 s motion |
+
+Text contrast is WCAG AA compliant on both white and navy. Photo cards use **translucent overlays**, and the interface adds subtle motion throughout — custom cursor with ambient background, magnetic buttons, tilt cards, scroll/text reveal animations, and animated counters.
 
 ---
 
@@ -43,6 +68,7 @@ INDSTATE is a full-featured real estate marketplace web app built with **React +
 | Animation | Framer Motion, canvas-confetti |
 | Icons | Lucide React |
 | Linting | Oxlint |
+| Dev tooling | Playwright Core (devDependency) |
 | Deployment | Vercel (SPA rewrites configured in `vercel.json`) |
 
 ---
@@ -103,22 +129,28 @@ npm run lint     # Run Oxlint
 
 ```
 indstate/
-├── public/                  # Static assets, category/partner images, chatbot knowledge data
+├── public/                  # Static assets, category images, partner logos,
+│                            # chatbot knowledge data (CSV + JSON), categories video
 ├── src/
 │   ├── components/
 │   │   ├── admin/           # Chatbot & lead-notification admin panels
-│   │   ├── auth/            # Protected routes, OTP input, auth helpers
-│   │   ├── chatbot/         # Floating Hinglish AI chatbot
-│   │   ├── common/          # Navbar, Footer, PropertyCard, modals, animations
-│   │   ├── home/            # Hero search, featured sections, popular cities
+│   │   ├── auth/            # Protected routes, OTP input, Google prompt modal,
+│   │   │                    # password-strength indicator, auth loading screen
+│   │   ├── chatbot/         # Floating Hinglish AI chatbot + orb avatar
+│   │   ├── common/          # TopBar, Navbar, Footer, PropertyCard, modals,
+│   │   │                    # intro animation, custom cursor, tilt/magnetic/reveal
+│   │   ├── home/            # Hero search, featured sections, popular cities,
+│   │   │                    # property types, Why INDSTATE, testimonials, marquee
 │   │   ├── properties/      # Filter sidebar, map view, sort bar
 │   │   └── propertyDetail/  # Gallery, EMI widget, floor plans, visit scheduler
 │   ├── context/             # Auth, Chatbot, and Property contexts
-│   ├── data/                # States & cities, properties, agents, knowledge bases
-│   ├── lib/                 # Supabase client
+│   ├── data/                # States & cities, properties, agents, blog posts,
+│   │                        # RAG + FAQ knowledge bases, knowledge engine
+│   ├── lib/                 # Supabase clients
 │   ├── pages/               # All route pages (see Routes below)
-│   ├── services/            # Property, AI chatbot, and lead-notification services
-│   └── utils/               # EMI calculator, currency formatter, validators
+│   ├── services/            # Property, AI chatbot, lead-notification services
+│   └── utils/               # EMI calculator, currency formatter, validators,
+│                            # language detector, vector search engine
 ├── supabase/
 │   ├── schema.sql           # Database schema + RLS policies
 │   └── seed.sql             # Seed data
@@ -140,18 +172,22 @@ indstate/
 | `/add-property` | List a property *(login required)* |
 | `/dashboard`, `/profile` | User dashboard & profile *(login required)* |
 | `/login`, `/register`, `/forgot-password` | Authentication |
+| `/auth/callback` | Auth callback (OAuth / email-link return) |
 | `/compare` | Compare properties |
 | `/calculator` | EMI calculator |
 | `/blog`, `/blog/:slug` | Blog |
 | `/about`, `/contact` | About & Contact |
 | `/rera-disclaimer`, `/privacy`, `/terms` | Legal pages |
 | `/admin` | Admin panel |
+| `*` | Custom 404 page |
 
 ---
 
 ## ☁️ Deployment
 
 The project is configured for **Vercel**: `vercel.json` rewrites all routes to `index.html` so client-side routing works in production. Import the repository in Vercel, set the `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` environment variables, and deploy.
+
+**Live:** [indstate.vercel.app](https://indstate.vercel.app/)
 
 ---
 
